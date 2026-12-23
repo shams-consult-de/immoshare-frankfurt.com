@@ -21,7 +21,7 @@ const pill=el('button','fpill','<svg viewBox="0 0 18 18" aria-hidden="true"><pat
 document.body.append(k,pill);
 const q=s=>k.querySelector(s),hand=q('.fhand'),ring=q('.fring'),reg=q('.freg'),knopf=reg.children[1],ta=q('.fb>.fta'),fo=q('.ffo'),L={},bt=k.querySelectorAll('.fz button');
 for(const n in N)L[n]=q(`[data-s=${n}]`);
-let geladen=0,n=0,t=0,vor=0,an=false,raf=0;
+let sanft=ruhig,geladen=0,n=0,t=0,vor=0,an=false,raf=0;
 const laden=()=>{if(geladen)return;geladen=1;for(const s in N){L[s].style.backgroundImage=`url(${O}film_${s}.webp)`;L[s].style.backgroundSize=N[s]*100+'% 100%'}};
 const e=x=>(x=Math.min(1,Math.max(0,x)),x*x*(3-2*x)),stufe=(p,a,b)=>e((p-a)/(b-a));
 const bild=(s,p=0)=>{for(const m in L)L[m].classList.toggle('an',m===s);if(N[s]>1)L[s].style.backgroundPositionX=Math.round(p*(N[s]-1))/(N[s]-1)*100+'%'};
@@ -33,16 +33,16 @@ const Z=[
  p=>{const w=weg(p,.05,.4,[82,44],[84,33]);if(p<.56)bild('oeffnen',1);else bild('wohnung');zeig(...w,(p-.42)/.2)},
  p=>{const w=weg(p,.02,.2,[70,50],[60,88]);if(p<.34)bild('wohnung');else bild('innen',stufe(p,.42,.95));ta.style.opacity=p<.34?1:0;if(p<.4)zeig(...w,(p-.21)/.13);else zeig(66-30*stufe(p,.42,.95),60,-1)},
  p=>{bild('innen',1);[...fo.children].slice(0,3).forEach((c,i)=>c.firstChild.style.width=100*stufe(p,.1+i*.17,.24+i*.17)+'%');zeig(...weg(p,.55,.74,[72,51],[60,82]),(p-.77)/.18)}];
-const male=()=>{const p=t/S[n][2];reg.hidden=0;reg.style.display=n===1?'block':'none';ta.style.display=n===3?'block':'none';fo.style.display=n===4?'block':'none';Z[n](p);bt[n].style.setProperty('--p',Math.min(1,p))};
+const male=()=>{const p=t/S[n][2];reg.hidden=0;reg.style.display=n===1?'block':'none';ta.style.display=n===3?'block':'none';fo.style.display=n===4?'block':'none';Z[n](sanft?[.1,.5,.92][Math.min(2,Math.floor(p*3))]:p);bt[n].style.setProperty('--p',Math.min(1,p))};
 const text=()=>{q('.ftx b').textContent=S[n][0];q('.ftx span').textContent=S[n][1];bt.forEach((b,i)=>{b.setAttribute('aria-current',i===n);b.style.setProperty('--p',i<n?1:0)})};
 const knopfP=()=>{const b=q('[data-f=pause]');b.innerHTML=an?'<svg viewBox="0 0 18 18"><path d="M4 2h3.500v14H4ZM10.500 2H14v14h-3.500Z"/></svg>':'<svg viewBox="0 0 18 18"><path d="M4 2v14l12-7Z"/></svg>';b.setAttribute('aria-label',an?'Film anhalten':'Film abspielen')};
 const lauf=z=>{raf=0;if(!an)return;t+=Math.min(80,z-vor);vor=z;if(t>=S[n][2]){if(n<4){n++;t=0;text()}else{t=S[4][2];male();an=false;knopfP();return}}male();raf=requestAnimationFrame(lauf)};
 const los=()=>{an=true;knopfP();vor=performance.now();if(!raf)raf=requestAnimationFrame(lauf)};
 const halt=()=>{an=false;knopfP()};
-const geh=i=>{n=i;t=ruhig?S[i][2]*.5:0;text();male()};
-const auf=()=>{laden();pill.hidden=true;k.hidden=false;geh(0);requestAnimationFrame(()=>k.classList.add('an'));ruhig?halt():los()};
+const geh=i=>{n=i;t=0;text();male()};
+const auf=()=>{laden();pill.hidden=true;k.hidden=false;geh(0);requestAnimationFrame(()=>k.classList.add('an'));los()};
 const zu=()=>{halt();k.classList.remove('an');k.hidden=true;pill.hidden=false};
-k.addEventListener('click',v=>{const b=v.target.closest('button,a');if(!b)return;if(b.dataset.f==='zu'){zu();pill.focus()}else if(b.dataset.f==='pause'){if(an)halt();else{if(n===4&&t>=S[4][2])geh(0);los()}}else if(b.dataset.n){geh(+b.dataset.n);if(!ruhig)los()}else zu()});
+k.addEventListener('click',v=>{const b=v.target.closest('button,a');if(!b)return;if(b.dataset.f==='zu'){zu();pill.focus()}else if(b.dataset.f==='pause'){if(an)halt();else{sanft=false;if(n===4&&t>=S[4][2])geh(0);los()}}else if(b.dataset.n){geh(+b.dataset.n);los()}else zu()});
 k.addEventListener('keydown',v=>{if(v.key==='Escape'){zu();pill.focus()}});
 pill.onclick=()=>{auf();q('[data-f=zu]').focus()};
 // Wer von der eigenen Startseite kommt, hat den Film schon gesehen.
