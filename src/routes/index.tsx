@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Start from "../site/Start";
 
-const TITEL = "ImmoShare Frankfurt | Ein Haus für alle";
+const TITEL = "ImmoShare Frankfurt | Projektentwicklung und Real Estate Investment";
 const TEXT =
   "Mietwohnungen in Rödermark: Taunusstraße 2 mit sieben Wohnungen, Dieburger Straße 70 als Neubau in Vorbereitung. In 3D ansehen und online bewerben.";
 
@@ -13,8 +13,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITEL },
       { property: "og:description", content: TEXT },
       { property: "og:url", content: "https://immoshare-frankfurt.com/" },
-      { property: "og:image", content: "https://immoshare-frankfurt.com/haus-v3/bilder/haus_hof.jpg" },
-      { name: "twitter:image", content: "https://immoshare-frankfurt.com/haus-v3/bilder/haus_hof.jpg" },
+      { property: "og:image", content: "https://immoshare-frankfurt.com/haus-v4/bilder/haus_ecke_abend.jpg" },
+      { name: "twitter:image", content: "https://immoshare-frankfurt.com/haus-v4/bilder/haus_ecke_abend.jpg" },
     ],
     links: [{ rel: "canonical", href: "https://immoshare-frankfurt.com/" }],
   }),

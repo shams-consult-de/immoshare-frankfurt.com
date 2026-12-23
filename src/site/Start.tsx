@@ -5,7 +5,7 @@ export default function Start() {
   useEffect(() => {
     // Kurzfilm zur Bedienung; das Skript startet nur einmal je Seitenaufruf.
     const el = document.createElement("script");
-    el.src = "/haus-v3/film.js";
+    el.src = "/haus-v4/film.js";
     document.body.appendChild(el);
   }, []);
   return <div suppressHydrationWarning dangerouslySetInnerHTML={{ __html: start }} />;
