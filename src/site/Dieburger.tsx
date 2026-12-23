@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import koerper from "./dieburger.html?raw";
 
 // Reihenfolge ist wichtig: Geometrie, Modell, Darstellung, Seite, Formular.
-const SKRIPTE = ["geo.js", "modell.js", "viewer.js", "seite.js", "bewerbung.js"].map((s) => `/dieburger-v1/${s}`).concat("/dieburger-v1/film2.js").concat("/teilen/teilen1.js");
+const SKRIPTE = ["geo.js", "modell.js?v=2", "viewer.js", "seite.js", "bewerbung.js?v=2"].map((s) => `/dieburger-v1/${s}`).concat("/dieburger-v1/film2.js?v=2").concat("/teilen/teilen1.js");
 
 declare global {
   interface Window {
