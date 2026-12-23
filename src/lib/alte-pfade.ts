@@ -1,6 +1,7 @@
-// Alte Projektadressen mit Straßennamen und ihre neuen Pfade.
+// Alte Projektadressen (mit Hausnummer bzw. früherem Kurznamen) und ihre neuen Pfade.
 export const ALTE_PFADE = {
-  "/dieburger-strasse-70": "/die-70",
+  "/dieburger-strasse-70": "/dieburger-strasse",
+  "/die-70": "/dieburger-strasse",
   "/taunusstrasse-2": "/taunus-2",
 } as const;
 

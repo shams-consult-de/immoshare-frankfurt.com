@@ -45,15 +45,12 @@ ErrorDocument 404 /404.html
   RewriteRule ^(?:privacy|datenschutzerklaerung)/?$ https://immoshare-frankfurt.com/datenschutz [R=301,L,NC]
 
   # Alte Projektadressen (Query-String bleibt erhalten, z. B. ?einbetten=1)
-  RewriteRule ^dieburger-strasse-70/?$ https://immoshare-frankfurt.com/die-70 [R=301,L,NC]
+  RewriteRule ^(?:dieburger-strasse-70|die-70)/?$ https://immoshare-frankfurt.com/dieburger-strasse [R=301,L,NC]
   RewriteRule ^taunusstrasse-2/?$ https://immoshare-frankfurt.com/taunus-2 [R=301,L,NC]
 
-  # Alte Pfade der Handy-App, des Projektordners und der PDF-Dateien (Query-String bleibt erhalten)
-  RewriteRule ^app/dieburger/?$ https://immoshare-frankfurt.com/app/die-70 [R=301,L,NC]
-  RewriteRule ^app/dieburger/(.+)$ https://immoshare-frankfurt.com/app/die-70/$1 [R=301,L,NC]
-  RewriteRule ^dieburger-v1/Expose_Dieburger-Strasse-70\.pdf$ https://immoshare-frankfurt.com/die-70-v1/Expose_Die-70.pdf [R=301,L,NC]
-  RewriteRule ^dieburger-v1/Infoblatt_QNG_Dieburger-Strasse-70\.pdf$ https://immoshare-frankfurt.com/die-70-v1/Infoblatt_QNG_Die-70.pdf [R=301,L,NC]
-  RewriteRule ^dieburger-v1/(.*)$ https://immoshare-frankfurt.com/die-70-v1/$1 [R=301,L,NC]
+  # Alte Namen der PDF-Dateien (Query-String bleibt erhalten)
+  RewriteRule ^dieburger-v1/Expose_Dieburger-Strasse-70\.pdf$ https://immoshare-frankfurt.com/dieburger-v1/Expose_Dieburger-Strasse.pdf [R=301,L,NC]
+  RewriteRule ^dieburger-v1/Infoblatt_QNG_Dieburger-Strasse-70\.pdf$ https://immoshare-frankfurt.com/dieburger-v1/Infoblatt_QNG_Dieburger-Strasse.pdf [R=301,L,NC]
   RewriteRule ^haus-v[34]/Expose_Taunusstrasse-2\.pdf$ https://immoshare-frankfurt.com/haus-v4/Expose_Taunus-2.pdf [R=301,L,NC]
 
   # Strip .html from direct requests

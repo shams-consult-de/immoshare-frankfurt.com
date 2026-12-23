@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { describe, expect, it, vi } from "vitest";
 
-const app = readFileSync("public/app/die-70/app.js", "utf8");
+const app = readFileSync("public/app/dieburger/app.js", "utf8");
 const registration = app.slice(
   app.indexOf("if('serviceWorker'in navigator)"),
   app.lastIndexOf("})()"),
@@ -35,11 +35,11 @@ async function checkRegistration(hostname: string, search = "", embedded = false
 }
 
 describe("Existing app offline registration", () => {
-  it("keeps the installed app identity, with the new launch path and scope", () => {
-    const manifest = JSON.parse(readFileSync("public/app/die-70/manifest.webmanifest", "utf8"));
+  it("keeps the installed app identity, launch path and scope", () => {
+    const manifest = JSON.parse(readFileSync("public/app/dieburger/manifest.webmanifest", "utf8"));
     expect(manifest.id).toBe("/app/dieburger");
-    expect(manifest.start_url).toBe("/app/die-70");
-    expect(manifest.scope).toBe("/app/die-70");
+    expect(manifest.start_url).toBe("/app/dieburger");
+    expect(manifest.scope).toBe("/app/");
   });
   it("keeps offline support on the production domain", async () => {
     const result = await checkRegistration("immoshare-frankfurt.com");

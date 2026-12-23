@@ -5,7 +5,7 @@ const FN=['','Wohnen','Kochen','Schlafen','Bad','Flur','Freisitz','Arbeiten und 
 for(const k of KEYS){RL[k]=[];RI[k]=[];EINH[k].forEach((t,e)=>WE[t].rooms.forEach((r,j)=>{if(r[1]==='Treppe')return;const q=[...r];if(EINH[k].length>1){q.e=e;q.nm=r[1]+(e?' (OG)':'')}else q.nm=r[1];RL[k].push(q);RI[k].push([t,j])}))}
 const OBN={WE08O:1,WE09O:1,T8O:1,T9O:1},DZ={},DY=q=>OBN[q]?LUECKE:0,neben=q=>[0,DY(q),0],ZUS={WE08:['VB8','T8E','T8O'],WE09:['VB9','T9E','T9O']};let ebene=-1,ebA=[1,1];
 $('reiter').innerHTML=`<button role="tab" data-k="HAUS"><b>Ganzes Haus</b><span>9 Wohnungen</span></button>`+KEYS.map(k=>`<button role="tab" data-k="${k}"><b>WE ${k.slice(2)}</b><span>${fz(WE[k].wf)} m²</span></button>`).join('');
-if($('wg'))$('wg').innerHTML=KEYS.map(k=>`<div><a href="#grundrisse" data-k="${k}"><div class="b"><img loading="lazy" src="/die-70-v1/bilder/${k}_3D.jpg" alt="3D-Grundriss ${WE[k].n}"></div><div class="z"><h3>${WE[k].n}</h3><b>${fz(WE[k].wf)} m²</b></div><small>${WE[k].zi} Zimmer · ${WE[k].lage}</small></a><button class="bw" data-bew="${k}">Für ${WE[k].n} bewerben</button></div>`).join('');
+if($('wg'))$('wg').innerHTML=KEYS.map(k=>`<div><a href="#grundrisse" data-k="${k}"><div class="b"><img loading="lazy" src="/dieburger-v1/bilder/${k}_3D.jpg" alt="3D-Grundriss ${WE[k].n}"></div><div class="z"><h3>${WE[k].n}</h3><b>${fz(WE[k].wf)} m²</b></div><small>${WE[k].zi} Zimmer · ${WE[k].lage}</small></a><button class="bw" data-bew="${k}">Für ${WE[k].n} bewerben</button></div>`).join('');
 // 3D
 let V=null,k='HAUS',modus='haus',ziel=null,tour=0,tz=null,top_=false,dreh=false,expl=0,bereit=false,LAB=[],lauf=0,funZiel=0,growT=1,raumLock=-1,abend=false,anim=null,schT=0;
 const cv=$('cv'),si=$('sicht'),TEIL=Object.keys(TEILE),HELL=[.9451,.9451,.9176,1],TAG=[.80,.875,.925,1],NACHT=[.13,.155,.24,1];
@@ -91,7 +91,7 @@ function zeichne(t){lauf=0;const dt=letzte?Math.min(60,t-letzte):16;letzte=t;let
  if(dreh&&!ziel&&!tour&&!anim&&sichtbar){st.yaw+=dt*.00022;weiter=true}
  V.male();beschrifte();if(weiter){lauf=lauf||requestAnimationFrame(zeichne)}else if(!lauf)letzte=0}
 let sichtbar=false,start=false;
-async function beginne(){if(start)return;start=true;try{groesse();V=Betrachter(cv);V.luftbild('/die-70-v1/umgebung.jpg').then(()=>{try{V.neu();V.male()}catch(e){}})}catch(e){V=null;console.error(e.message)}
+async function beginne(){if(start)return;start=true;try{groesse();V=Betrachter(cv);V.luftbild('/dieburger-v1/umgebung.jpg').then(()=>{try{V.neu();V.male()}catch(e){}})}catch(e){V=null;console.error(e.message)}
  if(!V){$('lade').textContent='3D wird von diesem Gerät nicht unterstützt. Die Bilder der Wohnungen finden Sie weiter unten.';return}
  for(let i=0;i<TEIL.length;i++){$('lade').textContent=`3D-Modell wird aufgebaut, ${Math.round(i/TEIL.length*100)} %`;await new Promise(r=>setTimeout(r,12));V.netz(TEIL[i])}
  bereit=true;const n=k;if(n==='HAUS')haus();else{k='HAUS';modus='haus';setBg();buehne();const[y,p]=grund();Object.assign(V.st,V.passe(y,p,rand(),KZ));wohnung(n)}si.classList.add('da')}

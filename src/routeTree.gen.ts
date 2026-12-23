@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DatenschutzRouteImport } from './routes/datenschutz'
 import { Route as Die70RouteImport } from './routes/die-70'
+import { Route as DieburgerStrasseRouteImport } from './routes/dieburger-strasse'
 import { Route as DieburgerStrasse70RouteImport } from './routes/dieburger-strasse-70'
 import { Route as HinweiseRouteImport } from './routes/hinweise'
 import { Route as HomeRouteImport } from './routes/home'
@@ -20,7 +21,7 @@ import { Route as ImprintRouteImport } from './routes/imprint'
 import { Route as KontaktRouteImport } from './routes/kontakt'
 import { Route as Taunus2RouteImport } from './routes/taunus-2'
 import { Route as Taunusstrasse2RouteImport } from './routes/taunusstrasse-2'
-import { Route as AppDie70RouteImport } from './routes/app.die-70'
+import { Route as AppDieburgerRouteImport } from './routes/app.dieburger'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +41,11 @@ const DatenschutzRoute = DatenschutzRouteImport.update({
 const Die70Route = Die70RouteImport.update({
   id: '/die-70',
   path: '/die-70',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DieburgerStrasseRoute = DieburgerStrasseRouteImport.update({
+  id: '/dieburger-strasse',
+  path: '/dieburger-strasse',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DieburgerStrasse70Route = DieburgerStrasse70RouteImport.update({
@@ -77,9 +83,9 @@ const Taunusstrasse2Route = Taunusstrasse2RouteImport.update({
   path: '/taunusstrasse-2',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppDie70Route = AppDie70RouteImport.update({
-  id: '/app/die-70',
-  path: '/app/die-70',
+const AppDieburgerRoute = AppDieburgerRouteImport.update({
+  id: '/app/dieburger',
+  path: '/app/dieburger',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -88,6 +94,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/datenschutz': typeof DatenschutzRoute
   '/die-70': typeof Die70Route
+  '/dieburger-strasse': typeof DieburgerStrasseRoute
   '/dieburger-strasse-70': typeof DieburgerStrasse70Route
   '/hinweise': typeof HinweiseRoute
   '/home': typeof HomeRoute
@@ -95,13 +102,14 @@ export interface FileRoutesByFullPath {
   '/kontakt': typeof KontaktRoute
   '/taunus-2': typeof Taunus2Route
   '/taunusstrasse-2': typeof Taunusstrasse2Route
-  '/app/die-70': typeof AppDie70Route
+  '/app/dieburger': typeof AppDieburgerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/datenschutz': typeof DatenschutzRoute
   '/die-70': typeof Die70Route
+  '/dieburger-strasse': typeof DieburgerStrasseRoute
   '/dieburger-strasse-70': typeof DieburgerStrasse70Route
   '/hinweise': typeof HinweiseRoute
   '/home': typeof HomeRoute
@@ -109,7 +117,7 @@ export interface FileRoutesByTo {
   '/kontakt': typeof KontaktRoute
   '/taunus-2': typeof Taunus2Route
   '/taunusstrasse-2': typeof Taunusstrasse2Route
-  '/app/die-70': typeof AppDie70Route
+  '/app/dieburger': typeof AppDieburgerRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -117,6 +125,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/datenschutz': typeof DatenschutzRoute
   '/die-70': typeof Die70Route
+  '/dieburger-strasse': typeof DieburgerStrasseRoute
   '/dieburger-strasse-70': typeof DieburgerStrasse70Route
   '/hinweise': typeof HinweiseRoute
   '/home': typeof HomeRoute
@@ -124,7 +133,7 @@ export interface FileRoutesById {
   '/kontakt': typeof KontaktRoute
   '/taunus-2': typeof Taunus2Route
   '/taunusstrasse-2': typeof Taunusstrasse2Route
-  '/app/die-70': typeof AppDie70Route
+  '/app/dieburger': typeof AppDieburgerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -133,6 +142,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/datenschutz'
     | '/die-70'
+    | '/dieburger-strasse'
     | '/dieburger-strasse-70'
     | '/hinweise'
     | '/home'
@@ -140,13 +150,14 @@ export interface FileRouteTypes {
     | '/kontakt'
     | '/taunus-2'
     | '/taunusstrasse-2'
-    | '/app/die-70'
+    | '/app/dieburger'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/contact'
     | '/datenschutz'
     | '/die-70'
+    | '/dieburger-strasse'
     | '/dieburger-strasse-70'
     | '/hinweise'
     | '/home'
@@ -154,13 +165,14 @@ export interface FileRouteTypes {
     | '/kontakt'
     | '/taunus-2'
     | '/taunusstrasse-2'
-    | '/app/die-70'
+    | '/app/dieburger'
   id:
     | '__root__'
     | '/'
     | '/contact'
     | '/datenschutz'
     | '/die-70'
+    | '/dieburger-strasse'
     | '/dieburger-strasse-70'
     | '/hinweise'
     | '/home'
@@ -168,7 +180,7 @@ export interface FileRouteTypes {
     | '/kontakt'
     | '/taunus-2'
     | '/taunusstrasse-2'
-    | '/app/die-70'
+    | '/app/dieburger'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -176,6 +188,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DatenschutzRoute: typeof DatenschutzRoute
   Die70Route: typeof Die70Route
+  DieburgerStrasseRoute: typeof DieburgerStrasseRoute
   DieburgerStrasse70Route: typeof DieburgerStrasse70Route
   HinweiseRoute: typeof HinweiseRoute
   HomeRoute: typeof HomeRoute
@@ -183,7 +196,7 @@ export interface RootRouteChildren {
   KontaktRoute: typeof KontaktRoute
   Taunus2Route: typeof Taunus2Route
   Taunusstrasse2Route: typeof Taunusstrasse2Route
-  AppDie70Route: typeof AppDie70Route
+  AppDieburgerRoute: typeof AppDieburgerRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -214,6 +227,13 @@ declare module '@tanstack/react-router' {
       path: '/die-70'
       fullPath: '/die-70'
       preLoaderRoute: typeof Die70RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dieburger-strasse': {
+      id: '/dieburger-strasse'
+      path: '/dieburger-strasse'
+      fullPath: '/dieburger-strasse'
+      preLoaderRoute: typeof DieburgerStrasseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dieburger-strasse-70': {
@@ -265,11 +285,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Taunusstrasse2RouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/app/die-70': {
-      id: '/app/die-70'
-      path: '/app/die-70'
-      fullPath: '/app/die-70'
-      preLoaderRoute: typeof AppDie70RouteImport
+    '/app/dieburger': {
+      id: '/app/dieburger'
+      path: '/app/dieburger'
+      fullPath: '/app/dieburger'
+      preLoaderRoute: typeof AppDieburgerRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -280,6 +300,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DatenschutzRoute: DatenschutzRoute,
   Die70Route: Die70Route,
+  DieburgerStrasseRoute: DieburgerStrasseRoute,
   DieburgerStrasse70Route: DieburgerStrasse70Route,
   HinweiseRoute: HinweiseRoute,
   HomeRoute: HomeRoute,
@@ -287,7 +308,7 @@ const rootRouteChildren: RootRouteChildren = {
   KontaktRoute: KontaktRoute,
   Taunus2Route: Taunus2Route,
   Taunusstrasse2Route: Taunusstrasse2Route,
-  AppDie70Route: AppDie70Route,
+  AppDieburgerRoute: AppDieburgerRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

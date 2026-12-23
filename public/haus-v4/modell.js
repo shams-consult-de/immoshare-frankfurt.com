@@ -1,4 +1,4 @@
-/* Taunus 2 – 3D-Grundrisse. Geometrie: GEO/PLAN aus dem Bauantrag (Meter), Möbel: Einrichtungsvorschlag. */
+/* Projekt Taunus 2 – 3D-Grundrisse. Geometrie: GEO/PLAN aus dem Bauantrag (Meter), Möbel: Einrichtungsvorschlag. */
 const MAT={wall:0,oak:1,wood:2,tile:3,marble:4,anth:5,white:6,metal:7,glass:8,boucle:9,leather:10,cognac:11,rug:12,linen:13,sand:14,leaf:15,deck:16,pave:17,slab:18,ceramic:19,screen:20,pot:21,grass:22,pillow:23,stone:24,fass:25,fassh:26,ziegel:27,pv:28,asphalt:29,pflaster:30,gehweg:31,nachbar:32,greige:33,salbei:34,travertin:35,rille:36,oliv:37,terra:38,licht:39,rasen:40,lack:41,decke:42,spiegel:43,fuge:44,pa:45,pb:46,pc:47,pd:48,haut:49,schirm:50,viola:51,rosa:52,silber:53};
 function Mesh(){ // Dreiecksnetz mit Transformationsstapel
   const V=[],G=[]; let T=[0,0,1,0,0], room=255, fn=0, kind=0, Z=[0,0,0,0]; // Z: Startzeit, Drehpunkt x/z, Art (1 Möbel, 2 Wandfliese, 3 Diele)

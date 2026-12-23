@@ -1,7 +1,7 @@
 /* Kleine Bedienungsanleitung als Film: öffnet sich unten rechts, speichert nichts. */
 (()=>{
 if(window.__film)return;window.__film=1;
-const EINB=document.documentElement.classList.contains('einb');const O='/die-70-v1/',haus=!!document.getElementById('sicht'),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const EINB=document.documentElement.classList.contains('einb');const O='/dieburger-v1/',haus=!!document.getElementById('sicht'),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const el=(t,c,h='')=>{const e=document.createElement(t);if(c)e.className=c;e.innerHTML=h;return e};
 const HAND='<svg viewBox="0 0 22 26" aria-hidden="true"><path fill="#fff" stroke="#16180f" stroke-width="1.5" stroke-linejoin="round" d="M8.5 1.2a2 2 0 0 1 2 2v7.3l6.6 1.5a2.6 2.6 0 0 1 2 3.1l-1.2 6a3.5 3.5 0 0 1-3.4 2.8h-4a4 4 0 0 1-3-1.4L2 16.600a1.700 1.700 0 0 1 2.500-2.300l2 1.700V3.200a2 2 0 0 1 2-2Z"/></svg>';
 const IK=['<path d="M4 12a8 8 0 0 1 14-5.300L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.300L4 15M4 20v-5h5"/>','<path d="M12 3l9 4.500-9 4.500-9-4.500ZM3 12.500l9 4.500 9-4.500M3 17l9 4.500 9-4.500"/>','<path d="M9 11V5.500a1.500 1.500 0 0 1 3 0V11l5 1.200a2 2 0 0 1 1.500 2.300L17.600 19a2.500 2.500 0 0 1-2.500 2h-3a3 3 0 0 1-2.300-1L5.500 15.500a1.300 1.300 0 0 1 2-1.700L9 15ZM5.500 6a5 5 0 0 1 10 0"/>','<path d="M2 12s3.500-6.500 10-6.500S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>','<path d="M6 3h12v18H6ZM9 8h6M9 12h6M9 16h3"/>'];
@@ -15,7 +15,7 @@ const N={drehen:24,oeffnen:16,innen:16,wohnung:1};
 const k=el('div','fk',`<div class="fkopf"><b>So geht’s</b><button type="button" data-f="pause"></button><button type="button" data-f="zu" aria-label="Schließen"><svg viewBox="0 0 18 18"><path d="M3 4.400 4.400 3 9 7.600 13.600 3 15 4.400 10.400 9 15 13.600 13.600 15 9 10.400 4.400 15 3 13.600 7.600 9Z"/></svg></button></div>
 <div class="fb" aria-hidden="true">${Object.keys(N).map(n=>`<i class="fs" data-s="${n}"></i>`).join('')}<i class="freg"><i></i><i></i></i><i class="fta">Innen umsehen</i><i class="ffo"><i style="top:12%"><i></i></i><i style="top:32%"><i></i></i><i style="top:52%"><i></i></i><i class="fta" style="width:auto;height:auto;left:50%;bottom:9%">Bewerben</i></i><i class="fring"></i><i class="fhand">${HAND}</i></div>
 <div class="ftx"><b></b><span></span></div><div class="fz">${S.map((s,i)=>`<button type="button" data-n="${i}" aria-label="Schritt ${i+1}: ${s[0]}" title="${s[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${IK[i]}</svg></button>`).join('')}</div>
-<a class="flos" href="${haus?'#grundrisse':'/die-70#grundrisse'}">Selbst ausprobieren</a>`);
+<a class="flos" href="${haus?'#grundrisse':'/dieburger-strasse#grundrisse'}">Selbst ausprobieren</a>`);
 k.setAttribute('role','region');k.setAttribute('aria-label','Kurzfilm: So bedienen Sie das 3D-Haus');k.hidden=true;
 const pill=el('button','fpill','<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2v14l12-7Z"/></svg>So geht’s');pill.type='button';pill.hidden=true;
 document.body.append(k,pill);

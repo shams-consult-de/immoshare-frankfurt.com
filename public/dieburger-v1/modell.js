@@ -1,4 +1,4 @@
-/* Die 70 – 3D-Haus. Geometrie: GEO/PLAN aus dem Bauantrag (Meter), Möbel: Einrichtungsvorschlag. */
+/* Dieburger Straße – 3D-Haus. Geometrie: GEO/PLAN aus dem Bauantrag (Meter), Möbel: Einrichtungsvorschlag. */
 const MAT={wall:0,oak:1,wood:2,tile:3,marble:4,anth:5,white:6,metal:7,glass:8,boucle:9,leather:10,cognac:11,rug:12,linen:13,sand:14,leaf:15,deck:16,pave:17,slab:18,ceramic:19,screen:20,pot:21,grass:22,pillow:23,stone:24,fass:25,fassh:26,ziegel:27,pv:28,asphalt:29,pflaster:30,gehweg:31,nachbar:32,greige:33,salbei:34,travertin:35,rille:36,oliv:37,terra:38,licht:39,rasen:40,lack:41,decke:42,spiegel:43,fuge:44,pa:45,pb:46,pc:47,pd:48,haut:49,schirm:50,viola:51,rosa:52,silber:53,corten:54,pvb:55,blech:56,wasser:57,wiese:58,luft:59,dachl:60,wolke:61,scheibe:62,ocker:63,creme:64,band:65,haar:66};
 function Mesh(){ // Dreiecksnetz mit Transformationsstapel
   const V=[],G=[]; let T=[0,0,1,0,0], room=255, fn=0, kind=0, Z=[0,0,0,0]; // Z: Startzeit, Drehpunkt x/z, Art (1 Möbel, 2 Wandfliese, 3 Diele)
@@ -142,7 +142,7 @@ function haengegruen(b,p,q,ox,oz,n,o={}){const R=zufall(n),D=q.map((v,i)=>v-p[i]
 function schale(b,p,q,ox,oz,n,mx,m){const c=v=>[v[0]+ox*.08,v[1]-.07,v[2]+oz*.08],R=zufall(n+3),D=q.map((v,i)=>v-p[i]),l=Math.hypot(...D);stab(b,c(p),c(q),.15,.13,M.metal);for(let i=0;i<l*70;i++){const t=R(),a=.02+R()*.13;blatt(b,p[0]+D[0]*t+ox*a,p[1]+R()*.11,p[2]+D[2]*t+oz*a,.032+.016*R(),R)}for(let i=0;i<l*7;i++){const t=R(),a=.04+R()*.1;bluete(b,p[0]+D[0]*t+ox*a,p[1]+.07+R()*.07,p[2]+D[2]*t+oz*a,.024,m[R()*m.length|0])}haengegruen(b,[p[0]+ox*.09,p[1],p[2]+oz*.09],[q[0]+ox*.09,q[1],q[2]+oz*.09],ox,oz,n,{l:mx,m})}
 const sinn=r=>{let a=0;r.forEach((q,i)=>{const n=r[(i+1)%r.length];a+=q[0]*n[1]-n[0]*q[1]});return a>0?1:-1};
 
-/* Die 70 nach Baugenehmigungsplanung 14.10.2026. Meter, x = Hofrichtung, z = von einem Nachbarhaus zum anderen, y über FFB EG 141,25 m ü. NN */
+/* Dieburger Straße nach Baugenehmigungsplanung 14.10.2026. Meter, x = Hofrichtung, z = von einem Nachbarhaus zum anderen, y über FFB EG 141,25 m ü. NN */
 const HOEHE={WE01:0,WE02:3.2,WE03:3.2,WE04:6,WE05:6,WE06:8.8,WE07:8.8,WE08:0,WE08O:3.17,WE09:0,WE09O:3.17,TH0:.22,TH1:3.2,TH2:6,TH3:8.8,HT:0};
 const WANDH={WE01:2.8,WE02:2.4,WE03:2.4,WE04:2.4,WE05:2.4,WE06:2.3,WE07:2.3,WE08:2.77,WE08O:2.72,WE09:2.77,WE09O:2.72,TH0:2.58,TH1:2.4,TH2:2.4,TH3:2.3,HT:2.77};
 const DACHN=.6745,dachY=x=>8.28+DACHN*Math.min(x,10.5-x),pult=z=>5.65+(z-2.52)*.0679;
