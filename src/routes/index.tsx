@@ -3,7 +3,7 @@ import Start from "../site/Start";
 
 const TITEL = "ImmoShare Frankfurt | Projektentwicklung und Real Estate Investment";
 const TEXT =
-  "Mietwohnungen in Rödermark: Taunusstraße 2 mit sieben Wohnungen, Dieburger Straße 70 als Neubau in Vorbereitung. In 3D ansehen und online bewerben.";
+  "Zwei Wohnprojekte in Rödermark: Taunus 2 mit sieben Wohnungen, Die 70 als Neubau in Vorbereitung. In 3D ansehen und online bewerben.";
 
 export const Route = createFileRoute("/")({
   head: () => ({

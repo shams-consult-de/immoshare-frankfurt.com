@@ -15,7 +15,7 @@ const N={drehen:24,oeffnen:16,innen:16,wohnung:1};
 const k=el('div','fk',`<div class="fkopf"><b>So geht’s</b><button type="button" data-f="pause"></button><button type="button" data-f="zu" aria-label="Schließen"><svg viewBox="0 0 18 18"><path d="M3 4.400 4.400 3 9 7.600 13.600 3 15 4.400 10.400 9 15 13.600 13.600 15 9 10.400 4.400 15 3 13.600 7.600 9Z"/></svg></button></div>
 <div class="fb" aria-hidden="true">${Object.keys(N).map(n=>`<i class="fs" data-s="${n}"></i>`).join('')}<i class="freg"><i></i><i></i></i><i class="fta">Innen umsehen</i><i class="ffo"><i style="top:12%"><i></i></i><i style="top:32%"><i></i></i><i style="top:52%"><i></i></i><i class="fta" style="width:auto;height:auto;left:50%;bottom:9%">Bewerben</i></i><i class="fring"></i><i class="fhand">${HAND}</i></div>
 <div class="ftx"><b></b><span></span></div><div class="fz">${S.map((s,i)=>`<button type="button" data-n="${i}" aria-label="Schritt ${i+1}: ${s[0]}" title="${s[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${IK[i]}</svg></button>`).join('')}</div>
-<a class="flos" href="${haus?'#grundrisse':'/dieburger-strasse-70#grundrisse'}">Selbst ausprobieren</a>`);
+<a class="flos" href="${haus?'#grundrisse':'/die-70#grundrisse'}">Selbst ausprobieren</a>`);
 k.setAttribute('role','region');k.setAttribute('aria-label','Kurzfilm: So bedienen Sie das 3D-Haus');k.hidden=true;
 const pill=el('button','fpill','<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2v14l12-7Z"/></svg>So geht’s');pill.type='button';pill.hidden=true;
 document.body.append(k,pill);
