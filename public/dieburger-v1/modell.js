@@ -368,9 +368,8 @@ const HAUS={
   // Fahrrad-Doppelparker in der Nische
   for(const x of[4.98,5.52,6.06,6.6])rad(b,x,4.45,0);for(const y of[1.25])for(const x of[4.98,5.52,6.06,6.6]){b.at(x,4.45,0,()=>rad(b,0,0,0),y)}for(const x of[4.78,6.84])for(const z of[3.6,5.35])b.box(x,1.1,z,.05,2.2,.05,M.metal);b.box(5.8,1.23,4.45,2.05,.04,1.85,M.metal);
   b.box(29.84,1.15,1.7,.05,2.28,2.25,M.stone);for(let i=0;i<9;i++)b.box(29.81,.18+i*.25,1.7,.02,.015,2.22,M.anth);
-  // Briefkästen, Hausschild
+  // Briefkästen
   for(let i=0;i<7;i++)b.box(2.55+.0,1.0+i*.0,3.43,.0,.0,.0,M.metal);b.box(1.9,1.35,3.42,1.15,.75,.08,M.metal);for(let i=0;i<4;i++)for(let j=0;j<2;j++)b.box(1.48+i*.28,1.18+j*.34,3.375,.25,.3,.012,M.stone);
-  b.at(-.02,8.35,270,()=>{const S=(x,y,w,h)=>b.box(x,y,.02,w,h,.04,M.corten);S(-.17,2.3,.26,.06);stab(b,[-.05,2.3,.02],[-.2,1.86,.02],.06,.04,M.corten);S(.16,2.3,.26,.06);S(.16,1.88,.26,.06);S(.05,2.09,.06,.46);S(.27,2.09,.06,.46)});
   return b},
  HO(){return hof()},UM(){return umgebung()},
  M0(){const b=Mesh();b.art([0,0,0,5]);const G=(...a)=>mensch(b,...a);G(-2.6,.0,10.4,8,'geht',M.pa,M.pd,1.70);G(-2.2,.0,9.75,8,'geht',M.pc,M.pb,1.80);G(-2.5,.0,10.05,8,'geht',M.schirm,M.pb,1.10);G(1.2,.05,1.9,95,'geht',M.pd,M.pb,1.76);G(13.1,.0,8.2,-60,'geht',M.pb,M.pd,1.72);G(41.0,.05,9.9,160,'tasse',M.pa,M.pb,1.70);G(42.9,-.42,6.0,60,'steht',M.haut,M.terra,1.22);G(43.7,-.42,7.0,200,'winkt',M.viola,M.viola,1.16);G(44.6,-.42,5.7,-70,'winkt',M.viola,M.viola,1.02);G(39.75,.05,7.62,-90,'sitzt',M.pc,M.pd,1.78);G(12.9,0,6.9,170,'geht',M.pc,M.pb,1.76);G(12.45,0,7.2,170,'geht',M.schirm,M.pb,1.14);G(34.2,.0,13.35,180,'sitzt',M.oliv,M.pb,1.68);b.at(40.15,5.0,90,()=>F.liege(b));b.at(40.15,3.95,90,()=>F.liege(b));return b},
