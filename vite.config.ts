@@ -16,6 +16,8 @@ export default defineConfig({
     server: { entry: "server" },
     prerender: {
       enabled: true,
+      filter: (page) =>
+        !page.path.startsWith("/haus-v1/") && !page.path.startsWith("/haus-v2/"),
       routes: ["/", "/taunusstrasse-2", "/imprint", "/datenschutz", "/hinweise"],
     },
   },
