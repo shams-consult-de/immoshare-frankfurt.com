@@ -16,7 +16,7 @@ export default defineConfig({
     server: { entry: "server" },
     prerender: {
       enabled: true,
-      routes: ["/", "/kontakt", "/imprint", "/datenschutz"],
+      routes: ["/", "/taunusstrasse-2", "/imprint", "/datenschutz", "/hinweise"],
     },
   },
 });

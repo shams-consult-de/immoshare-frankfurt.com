@@ -1,14 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import Datenschutz from "../site/pages/Datenschutz";
+import Rechtsseite from "../site/Rechtsseite";
+import html from "../site/datenschutz.html?raw";
 
 export const Route = createFileRoute("/datenschutz")({
   head: () => ({
     meta: [
-      { title: "Datenschutz — ImmoShare Frankfurt" },
-      { name: "description", content: "Datenschutzerklärung von ImmoShare Frankfurt." },
-      { property: "og:title", content: "Datenschutz — ImmoShare Frankfurt" },
-      { property: "og:description", content: "Datenschutzerklärung von ImmoShare Frankfurt." },
+      { title: "Datenschutz | ImmoShare Frankfurt" },
+      { name: "description", content: "Datenschutz der Webseite ImmoShare Frankfurt." },
     ],
+    links: [{ rel: "canonical", href: "https://immoshare-frankfurt.com/datenschutz" }],
   }),
-  component: Datenschutz,
+  component: () => <Rechtsseite titel="Datenschutz" html={html} />,
 });

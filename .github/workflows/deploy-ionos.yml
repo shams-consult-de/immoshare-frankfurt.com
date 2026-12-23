@@ -35,13 +35,6 @@ jobs:
         env:
           VITE_SITE_URL: ${{ secrets.VITE_SITE_URL || vars.VITE_SITE_URL || 'https://immoshare-frankfurt.com' }}
           VITE_SITE_NAME: ${{ secrets.VITE_SITE_NAME || vars.VITE_SITE_NAME || 'ImmoShare Frankfurt' }}
-          VITE_CONTACT_EMAIL: ${{ secrets.VITE_CONTACT_EMAIL || vars.VITE_CONTACT_EMAIL || 'booking@immoshare-frankfurt.com' }}
-          VITE_CONTACT_PHONE_LANDLINE: ${{ secrets.VITE_CONTACT_PHONE_LANDLINE || vars.VITE_CONTACT_PHONE_LANDLINE || '069795882-55' }}
-          VITE_CONTACT_PHONE_MOBILE: ${{ secrets.VITE_CONTACT_PHONE_MOBILE || vars.VITE_CONTACT_PHONE_MOBILE || '015151864090' }}
-          VITE_CONTACT_ADDRESS: ${{ secrets.VITE_CONTACT_ADDRESS || vars.VITE_CONTACT_ADDRESS || 'Dieburger Str. 50, 63322 Rödermark, Hessen' }}
-          VITE_HUBSPOT_PORTAL_ID: ${{ secrets.VITE_HUBSPOT_PORTAL_ID || vars.VITE_HUBSPOT_PORTAL_ID || '147303447' }}
-          VITE_HUBSPOT_FORM_ID: ${{ secrets.VITE_HUBSPOT_FORM_ID || vars.VITE_HUBSPOT_FORM_ID || 'cc5c65ae-6bc6-49a1-8407-54256f81e1a4' }}
-          VITE_HUBSPOT_REGION: ${{ secrets.VITE_HUBSPOT_REGION || vars.VITE_HUBSPOT_REGION || 'eu1' }}
         run: npm run build
 
       - name: Deploy Static Files to IONOS via SFTP

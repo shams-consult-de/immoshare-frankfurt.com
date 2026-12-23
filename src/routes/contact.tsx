@@ -2,6 +2,6 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/contact")({
   beforeLoad: () => {
-    throw redirect({ to: "/kontakt", replace: true });
+    throw redirect({ href: "/#kontakt", replace: true });
   },
 });

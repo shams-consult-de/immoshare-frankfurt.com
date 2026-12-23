@@ -1,14 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import Imprint from "../site/pages/Imprint";
+import Rechtsseite from "../site/Rechtsseite";
+import html from "../site/impressum.html?raw";
 
 export const Route = createFileRoute("/imprint")({
   head: () => ({
     meta: [
-      { title: "Impressum — ImmoShare Frankfurt" },
-      { name: "description", content: "Impressum und Anbieterkennzeichnung von ImmoShare Frankfurt." },
-      { property: "og:title", content: "Impressum — ImmoShare Frankfurt" },
-      { property: "og:description", content: "Impressum und Anbieterkennzeichnung von ImmoShare Frankfurt." },
+      { title: "Impressum | ImmoShare Frankfurt" },
+      { name: "description", content: "Impressum der Webseite ImmoShare Frankfurt." },
     ],
+    links: [{ rel: "canonical", href: "https://immoshare-frankfurt.com/imprint" }],
   }),
-  component: Imprint,
+  component: () => <Rechtsseite titel="Impressum" html={html} />,
 });

@@ -29,5 +29,7 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Site UI lives in src/site (pages, components, content, env); routes in src/routes are thin wrappers so content stays separate from routing.
-- Contact details and HubSpot IDs come only from VITE_* values via src/site/env.ts; the root layout shows a config error if any is missing.
+- Site content is delivered as finished files: static HTML fragments and two small wrappers in src/site, with assets, styles, fonts and scripts under public/haus-v1. Copy them byte-for-byte; never reformat, rewrite or translate them (both are in .prettierignore).
+- Routes in src/routes are thin wrappers that inject those fragments; __root.tsx has no layout, no Tailwind stylesheet and no web fonts, only /haus-v1/stil.css.
+- /kontakt, /contact and /home are redirects only and are never prerendered; prerendered routes are listed in vite.config.ts.
+- No phone number and no booking@ address anywhere in the repo, and no database, HubSpot, Google Maps, Google Fonts or analytics; the only VITE_* values are the site URL and name.

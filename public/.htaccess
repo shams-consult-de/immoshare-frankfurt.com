@@ -30,7 +30,7 @@ ErrorDocument 404 /404.html
   # Legacy WordPress Query Parameter 301 Redirects
   # ----------------------------------------------------------------------------
   RewriteCond %{QUERY_STRING} ^page_id=3$
-  RewriteRule ^$ https://immoshare-frankfurt.com/kontakt [R=301,L,QSD]
+  RewriteRule ^$ https://immoshare-frankfurt.com/#kontakt [R=301,L,NE,QSD]
 
   RewriteCond %{QUERY_STRING} ^page_id=25$
   RewriteRule ^$ https://immoshare-frankfurt.com/imprint [R=301,L,QSD]
@@ -40,7 +40,7 @@ ErrorDocument 404 /404.html
 
   # Common aliases
   RewriteRule ^(?:home|startseite)/?$ https://immoshare-frankfurt.com/ [R=301,L,NC]
-  RewriteRule ^(?:contact|buchen)/?$ https://immoshare-frankfurt.com/kontakt [R=301,L,NC]
+  RewriteRule ^(?:contact|buchen|kontakt)/?$ https://immoshare-frankfurt.com/#kontakt [R=301,L,NC,NE]
   RewriteRule ^(?:impressum)/?$ https://immoshare-frankfurt.com/imprint [R=301,L,NC]
   RewriteRule ^(?:privacy|datenschutzerklaerung)/?$ https://immoshare-frankfurt.com/datenschutz [R=301,L,NC]
 

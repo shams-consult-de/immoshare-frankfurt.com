@@ -1,0 +1,25 @@
+import { useEffect } from "react";
+import koerper from "./koerper.html?raw";
+
+// Reihenfolge ist wichtig: Geometrie, Modell, Darstellung, Seite, Formular.
+const SKRIPTE = ["geo.js", "modell.js", "viewer.js", "seite.js", "bewerbung.js"];
+
+declare global {
+  interface Window {
+    __hausGeladen?: boolean;
+  }
+}
+
+export default function Haus() {
+  useEffect(() => {
+    if (window.__hausGeladen) return;
+    window.__hausGeladen = true;
+    for (const s of SKRIPTE) {
+      const el = document.createElement("script");
+      el.src = `/haus-v1/${s}`;
+      el.async = false;
+      document.body.appendChild(el);
+    }
+  }, []);
+  return <div suppressHydrationWarning dangerouslySetInnerHTML={{ __html: koerper }} />;
+}

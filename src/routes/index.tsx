@@ -1,43 +1,22 @@
-import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
-import Home from "../site/pages/Home";
+import { createFileRoute } from "@tanstack/react-router";
+import start from "../site/start.html?raw";
 
-// Legacy WordPress links (?page_id=…) keep working.
-const LEGACY: Record<string, string> = { "3": "/kontakt", "25": "/imprint", "2266": "/datenschutz" };
+const TITEL = "ImmoShare Frankfurt | Ein Haus für alle";
+const TEXT =
+  "Mietwohnungen in Rödermark: Taunusstraße 2 mit sieben Wohnungen, Dieburger Straße 70 als Neubau in Vorbereitung. In 3D ansehen und online bewerben.";
 
 export const Route = createFileRoute("/")({
-  validateSearch: (s: Record<string, unknown>): { page_id?: string } =>
-    s["page_id"] != null ? { page_id: String(s["page_id"]) } : {},
-  beforeLoad: ({ search }) => {
-    const to = search.page_id ? LEGACY[search.page_id] : undefined;
-    if (to) throw redirect({ to, replace: true });
-  },
   head: () => ({
     meta: [
-      { title: "ImmoShare Frankfurt — Apartments nahe Frankfurt | Rödermark" },
-      {
-        name: "description",
-        content:
-          "Ankommen und wohlfühlen – unser modern ausgestattetes Apartment nahe Frankfurt bietet Ihnen Komfort, Ruhe und eine hervorragende Lage in Rödermark.",
-      },
-      { property: "og:title", content: "ImmoShare Frankfurt — Apartments nahe Frankfurt" },
-      {
-        property: "og:description",
-        content: "Modern ausgestattete Apartments nahe Frankfurt in Rödermark.",
-      },
+      { title: TITEL },
+      { name: "description", content: TEXT },
+      { property: "og:title", content: TITEL },
+      { property: "og:description", content: TEXT },
+      { property: "og:url", content: "https://immoshare-frankfurt.com/" },
+      { property: "og:image", content: "https://immoshare-frankfurt.com/haus-v1/bilder/haus_hof.jpg" },
+      { name: "twitter:image", content: "https://immoshare-frankfurt.com/haus-v1/bilder/haus_hof.jpg" },
     ],
     links: [{ rel: "canonical", href: "https://immoshare-frankfurt.com/" }],
   }),
-  component: Index,
+  component: () => <div dangerouslySetInnerHTML={{ __html: start }} />,
 });
-
-function Index() {
-  const navigate = useNavigate();
-  return (
-    <Home
-      navigate={(p) => {
-        navigate({ to: p });
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }}
-    />
-  );
-}

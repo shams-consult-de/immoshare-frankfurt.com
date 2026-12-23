@@ -1,6 +1,5 @@
 # Tasks
 
-- [x] Create and inspect temporary ImmoShare Frankfurt logo concepts
-- [x] Add the selected logo to the site header
-- [x] Derive and configure a matching favicon
-- [x] Verify the header and favicon in the preview
+- [x] Replace the site content with the finished files from webseite.zip (checksums verified)
+- [x] Remove the old site code, contact/HubSpot settings and Google Fonts
+- [x] Build, tests and browser check of all five pages

@@ -12,9 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DatenschutzRouteImport } from './routes/datenschutz'
+import { Route as HinweiseRouteImport } from './routes/hinweise'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as ImprintRouteImport } from './routes/imprint'
 import { Route as KontaktRouteImport } from './routes/kontakt'
+import { Route as Taunusstrasse2RouteImport } from './routes/taunusstrasse-2'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -29,6 +31,11 @@ const ContactRoute = ContactRouteImport.update({
 const DatenschutzRoute = DatenschutzRouteImport.update({
   id: '/datenschutz',
   path: '/datenschutz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HinweiseRoute = HinweiseRouteImport.update({
+  id: '/hinweise',
+  path: '/hinweise',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HomeRoute = HomeRouteImport.update({
@@ -46,55 +53,85 @@ const KontaktRoute = KontaktRouteImport.update({
   path: '/kontakt',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Taunusstrasse2Route = Taunusstrasse2RouteImport.update({
+  id: '/taunusstrasse-2',
+  path: '/taunusstrasse-2',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/datenschutz': typeof DatenschutzRoute
+  '/hinweise': typeof HinweiseRoute
   '/home': typeof HomeRoute
   '/imprint': typeof ImprintRoute
   '/kontakt': typeof KontaktRoute
+  '/taunusstrasse-2': typeof Taunusstrasse2Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/datenschutz': typeof DatenschutzRoute
+  '/hinweise': typeof HinweiseRoute
   '/home': typeof HomeRoute
   '/imprint': typeof ImprintRoute
   '/kontakt': typeof KontaktRoute
+  '/taunusstrasse-2': typeof Taunusstrasse2Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/datenschutz': typeof DatenschutzRoute
+  '/hinweise': typeof HinweiseRoute
   '/home': typeof HomeRoute
   '/imprint': typeof ImprintRoute
   '/kontakt': typeof KontaktRoute
+  '/taunusstrasse-2': typeof Taunusstrasse2Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/contact' | '/datenschutz' | '/home' | '/imprint' | '/kontakt'
+    | '/'
+    | '/contact'
+    | '/datenschutz'
+    | '/hinweise'
+    | '/home'
+    | '/imprint'
+    | '/kontakt'
+    | '/taunusstrasse-2'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contact' | '/datenschutz' | '/home' | '/imprint' | '/kontakt'
+  to:
+    | '/'
+    | '/contact'
+    | '/datenschutz'
+    | '/hinweise'
+    | '/home'
+    | '/imprint'
+    | '/kontakt'
+    | '/taunusstrasse-2'
   id:
     | '__root__'
     | '/'
     | '/contact'
     | '/datenschutz'
+    | '/hinweise'
     | '/home'
     | '/imprint'
     | '/kontakt'
+    | '/taunusstrasse-2'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactRoute: typeof ContactRoute
   DatenschutzRoute: typeof DatenschutzRoute
+  HinweiseRoute: typeof HinweiseRoute
   HomeRoute: typeof HomeRoute
   ImprintRoute: typeof ImprintRoute
   KontaktRoute: typeof KontaktRoute
+  Taunusstrasse2Route: typeof Taunusstrasse2Route
 }
 
 declare module '@tanstack/react-router' {
@@ -120,6 +157,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DatenschutzRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hinweise': {
+      id: '/hinweise'
+      path: '/hinweise'
+      fullPath: '/hinweise'
+      preLoaderRoute: typeof HinweiseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/home': {
       id: '/home'
       path: '/home'
@@ -141,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KontaktRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/taunusstrasse-2': {
+      id: '/taunusstrasse-2'
+      path: '/taunusstrasse-2'
+      fullPath: '/taunusstrasse-2'
+      preLoaderRoute: typeof Taunusstrasse2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -148,9 +199,11 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactRoute: ContactRoute,
   DatenschutzRoute: DatenschutzRoute,
+  HinweiseRoute: HinweiseRoute,
   HomeRoute: HomeRoute,
   ImprintRoute: ImprintRoute,
   KontaktRoute: KontaktRoute,
+  Taunusstrasse2Route: Taunusstrasse2Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

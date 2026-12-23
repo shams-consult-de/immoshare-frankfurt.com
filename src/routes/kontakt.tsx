@@ -1,14 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import Kontakt from "../site/pages/Kontakt";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/kontakt")({
-  head: () => ({
-    meta: [
-      { title: "Kontakt & Buchung — ImmoShare Frankfurt" },
-      { name: "description", content: "Kontaktieren Sie ImmoShare Frankfurt und buchen Sie Ihr Apartment in Rödermark." },
-      { property: "og:title", content: "Kontakt & Buchung — ImmoShare Frankfurt" },
-      { property: "og:description", content: "Kontaktieren Sie ImmoShare Frankfurt und buchen Sie Ihr Apartment in Rödermark." },
-    ],
-  }),
-  component: Kontakt,
+  beforeLoad: () => {
+    throw redirect({ href: "/#kontakt", replace: true });
+  },
 });
