@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import start from "../site/start.html?raw";
+import Start from "../site/Start";
 
 const TITEL = "ImmoShare Frankfurt | Ein Haus für alle";
 const TEXT =
@@ -18,5 +18,5 @@ export const Route = createFileRoute("/")({
     ],
     links: [{ rel: "canonical", href: "https://immoshare-frankfurt.com/" }],
   }),
-  component: () => <div dangerouslySetInnerHTML={{ __html: start }} />,
+  component: Start,
 });
