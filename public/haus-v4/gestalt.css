@@ -53,3 +53,4 @@ nav{min-height:76px;gap:4px 24px}nav .lg0{padding:0;margin:0}nav .marke{display:
 nav .ruf i{font-style:normal}@media(max-width:600px){nav .ruf i{display:none}}
 .haus .knopf svg{margin:0}.haus .knopf{display:inline-flex!important}
 @media(max-width:600px){.haus .tx{padding:22px 20px 24px}.fakt{grid-template-columns:auto auto;gap:12px 22px}.fakt b{font-size:18px}.weg4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 0}.weg4 li:nth-child(2)::after{display:none}.kopf::before{background:linear-gradient(0deg,#0b0c10 36%,#0b0c10d9 56%,#0b0c1000 74%)}}
+@media(min-width:901px) and (max-width:1250px){.kopf{background-position:22% 78%}.kopf::before{background:linear-gradient(90deg,#0b0c10eb 0,#0b0c10c4 48%,#0b0c1000 84%),linear-gradient(0deg,#0b0c1099,#0b0c1000 42%)}}
