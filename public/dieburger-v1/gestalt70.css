@@ -1,0 +1,6 @@
+/* Ergänzung zur Gestaltung v4 für die Dieburger Straße 70 */
+.breit{padding-inline:max(16px,calc((100vw - 1240px)/2),4vw);margin-bottom:16px}.breit img{border-radius:22px}
+.sig>div{border:1px solid var(--line);border-radius:22px;background:var(--bg)}
+.blick{border-radius:12px;border:1px solid #d4d4d8}.blick button{border-radius:9px}.ebene button[aria-pressed=true]{background:#5d6644}
+.wg a>small,.wg a>span:not(.z):not(.b){display:block}.bal b span:last-child{text-align:right;white-space:nowrap}
+.fr summary{font-weight:700}.ga.neun img{border-radius:20px}
