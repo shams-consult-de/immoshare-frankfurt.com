@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DatenschutzRouteImport } from './routes/datenschutz'
+import { Route as DieburgerStrasse70RouteImport } from './routes/dieburger-strasse-70'
 import { Route as HinweiseRouteImport } from './routes/hinweise'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as ImprintRouteImport } from './routes/imprint'
@@ -31,6 +32,11 @@ const ContactRoute = ContactRouteImport.update({
 const DatenschutzRoute = DatenschutzRouteImport.update({
   id: '/datenschutz',
   path: '/datenschutz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DieburgerStrasse70Route = DieburgerStrasse70RouteImport.update({
+  id: '/dieburger-strasse-70',
+  path: '/dieburger-strasse-70',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HinweiseRoute = HinweiseRouteImport.update({
@@ -63,6 +69,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/datenschutz': typeof DatenschutzRoute
+  '/dieburger-strasse-70': typeof DieburgerStrasse70Route
   '/hinweise': typeof HinweiseRoute
   '/home': typeof HomeRoute
   '/imprint': typeof ImprintRoute
@@ -73,6 +80,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/datenschutz': typeof DatenschutzRoute
+  '/dieburger-strasse-70': typeof DieburgerStrasse70Route
   '/hinweise': typeof HinweiseRoute
   '/home': typeof HomeRoute
   '/imprint': typeof ImprintRoute
@@ -84,6 +92,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/datenschutz': typeof DatenschutzRoute
+  '/dieburger-strasse-70': typeof DieburgerStrasse70Route
   '/hinweise': typeof HinweiseRoute
   '/home': typeof HomeRoute
   '/imprint': typeof ImprintRoute
@@ -96,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/contact'
     | '/datenschutz'
+    | '/dieburger-strasse-70'
     | '/hinweise'
     | '/home'
     | '/imprint'
@@ -106,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/contact'
     | '/datenschutz'
+    | '/dieburger-strasse-70'
     | '/hinweise'
     | '/home'
     | '/imprint'
@@ -116,6 +127,7 @@ export interface FileRouteTypes {
     | '/'
     | '/contact'
     | '/datenschutz'
+    | '/dieburger-strasse-70'
     | '/hinweise'
     | '/home'
     | '/imprint'
@@ -127,6 +139,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactRoute: typeof ContactRoute
   DatenschutzRoute: typeof DatenschutzRoute
+  DieburgerStrasse70Route: typeof DieburgerStrasse70Route
   HinweiseRoute: typeof HinweiseRoute
   HomeRoute: typeof HomeRoute
   ImprintRoute: typeof ImprintRoute
@@ -155,6 +168,13 @@ declare module '@tanstack/react-router' {
       path: '/datenschutz'
       fullPath: '/datenschutz'
       preLoaderRoute: typeof DatenschutzRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dieburger-strasse-70': {
+      id: '/dieburger-strasse-70'
+      path: '/dieburger-strasse-70'
+      fullPath: '/dieburger-strasse-70'
+      preLoaderRoute: typeof DieburgerStrasse70RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hinweise': {
@@ -199,6 +219,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactRoute: ContactRoute,
   DatenschutzRoute: DatenschutzRoute,
+  DieburgerStrasse70Route: DieburgerStrasse70Route,
   HinweiseRoute: HinweiseRoute,
   HomeRoute: HomeRoute,
   ImprintRoute: ImprintRoute,

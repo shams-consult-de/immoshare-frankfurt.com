@@ -8,3 +8,6 @@ bun.lock
 routeTree.gen.ts
 public/haus-v4
 src/site/*.html
+public/haus-v3
+public/dieburger-v1
+public/app
