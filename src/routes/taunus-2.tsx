@@ -3,7 +3,7 @@ import Haus from "../site/Haus";
 
 const TITEL = "Taunus 2, Rödermark: Sieben Wohnungen | ImmoShare";
 const TEXT =
-  "Sieben Mietwohnungen in Rödermark-Ober-Roden, wenige Schritte zur S-Bahn. Haus in 3D ansehen, Wohnungen von innen erleben und online bewerben. Fertigstellung geplant Mitte 2027.";
+  "Sieben Mietwohnungen in Rödermark, nahe der S-Bahn-Station Ober-Roden. Haus in 3D ansehen, Wohnungen von innen erleben und online bewerben. Fertigstellung geplant Mitte 2027.";
 
 export const Route = createFileRoute("/taunus-2")({
   head: () => ({

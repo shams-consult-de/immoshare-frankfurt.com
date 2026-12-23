@@ -1,5 +1,6 @@
 # Tasks
 
-- [x] Replace the site content with the finished files from webseite.zip (checksums verified)
-- [x] Remove the old site code, contact/HubSpot settings and Google Fonts
-- [x] Build, tests and browser check of all five pages
+- [x] Projektnamen, Lage, Pfade, App und Weiterleitungen vereinheitlichen
+- [x] Drei PDFs und Website-QR-Codes bereinigen
+- [ ] Bildprüfung, Browserprüfung, Offline-Test, Lint, Tests und Produktions-Build abschließen
+- [ ] Restvorkommen dokumentieren und nur im Entwurf committen

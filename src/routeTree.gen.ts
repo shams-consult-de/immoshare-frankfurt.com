@@ -20,6 +20,7 @@ import { Route as ImprintRouteImport } from './routes/imprint'
 import { Route as KontaktRouteImport } from './routes/kontakt'
 import { Route as Taunus2RouteImport } from './routes/taunus-2'
 import { Route as Taunusstrasse2RouteImport } from './routes/taunusstrasse-2'
+import { Route as AppDie70RouteImport } from './routes/app.die-70'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,6 +77,11 @@ const Taunusstrasse2Route = Taunusstrasse2RouteImport.update({
   path: '/taunusstrasse-2',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppDie70Route = AppDie70RouteImport.update({
+  id: '/app/die-70',
+  path: '/app/die-70',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -89,6 +95,7 @@ export interface FileRoutesByFullPath {
   '/kontakt': typeof KontaktRoute
   '/taunus-2': typeof Taunus2Route
   '/taunusstrasse-2': typeof Taunusstrasse2Route
+  '/app/die-70': typeof AppDie70Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -102,6 +109,7 @@ export interface FileRoutesByTo {
   '/kontakt': typeof KontaktRoute
   '/taunus-2': typeof Taunus2Route
   '/taunusstrasse-2': typeof Taunusstrasse2Route
+  '/app/die-70': typeof AppDie70Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -116,6 +124,7 @@ export interface FileRoutesById {
   '/kontakt': typeof KontaktRoute
   '/taunus-2': typeof Taunus2Route
   '/taunusstrasse-2': typeof Taunusstrasse2Route
+  '/app/die-70': typeof AppDie70Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -131,6 +140,7 @@ export interface FileRouteTypes {
     | '/kontakt'
     | '/taunus-2'
     | '/taunusstrasse-2'
+    | '/app/die-70'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -144,6 +154,7 @@ export interface FileRouteTypes {
     | '/kontakt'
     | '/taunus-2'
     | '/taunusstrasse-2'
+    | '/app/die-70'
   id:
     | '__root__'
     | '/'
@@ -157,6 +168,7 @@ export interface FileRouteTypes {
     | '/kontakt'
     | '/taunus-2'
     | '/taunusstrasse-2'
+    | '/app/die-70'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -171,6 +183,7 @@ export interface RootRouteChildren {
   KontaktRoute: typeof KontaktRoute
   Taunus2Route: typeof Taunus2Route
   Taunusstrasse2Route: typeof Taunusstrasse2Route
+  AppDie70Route: typeof AppDie70Route
 }
 
 declare module '@tanstack/react-router' {
@@ -252,6 +265,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Taunusstrasse2RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/die-70': {
+      id: '/app/die-70'
+      path: '/app/die-70'
+      fullPath: '/app/die-70'
+      preLoaderRoute: typeof AppDie70RouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -267,6 +287,7 @@ const rootRouteChildren: RootRouteChildren = {
   KontaktRoute: KontaktRoute,
   Taunus2Route: Taunus2Route,
   Taunusstrasse2Route: Taunusstrasse2Route,
+  AppDie70Route: AppDie70Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -142,7 +142,7 @@ function haengegruen(b,p,q,ox,oz,n,o={}){const R=zufall(n),D=q.map((v,i)=>v-p[i]
 function schale(b,p,q,ox,oz,n,mx,m){const c=v=>[v[0]+ox*.08,v[1]-.07,v[2]+oz*.08],R=zufall(n+3),D=q.map((v,i)=>v-p[i]),l=Math.hypot(...D);stab(b,c(p),c(q),.15,.13,M.metal);for(let i=0;i<l*70;i++){const t=R(),a=.02+R()*.13;blatt(b,p[0]+D[0]*t+ox*a,p[1]+R()*.11,p[2]+D[2]*t+oz*a,.032+.016*R(),R)}for(let i=0;i<l*7;i++){const t=R(),a=.04+R()*.1;bluete(b,p[0]+D[0]*t+ox*a,p[1]+.07+R()*.07,p[2]+D[2]*t+oz*a,.024,m[R()*m.length|0])}haengegruen(b,[p[0]+ox*.09,p[1],p[2]+oz*.09],[q[0]+ox*.09,q[1],q[2]+oz*.09],ox,oz,n,{l:mx,m})}
 const sinn=r=>{let a=0;r.forEach((q,i)=>{const n=r[(i+1)%r.length];a+=q[0]*n[1]-n[0]*q[1]});return a>0?1:-1};
 
-/* Die 70 nach Baugenehmigungsplanung 14.10.2026. Meter, x = Hofrichtung, z = von Nr. 68 nach Nr. 72, y über FFB EG 141,25 m ü. NN */
+/* Die 70 nach Baugenehmigungsplanung 14.10.2026. Meter, x = Hofrichtung, z = von einem Nachbarhaus zum anderen, y über FFB EG 141,25 m ü. NN */
 const HOEHE={WE01:0,WE02:3.2,WE03:3.2,WE04:6,WE05:6,WE06:8.8,WE07:8.8,WE08:0,WE08O:3.17,WE09:0,WE09O:3.17,TH0:.22,TH1:3.2,TH2:6,TH3:8.8,HT:0};
 const WANDH={WE01:2.8,WE02:2.4,WE03:2.4,WE04:2.4,WE05:2.4,WE06:2.3,WE07:2.3,WE08:2.77,WE08O:2.72,WE09:2.77,WE09O:2.72,TH0:2.58,TH1:2.4,TH2:2.4,TH3:2.3,HT:2.77};
 const DACHN=.6745,dachY=x=>8.28+DACHN*Math.min(x,10.5-x),pult=z=>5.65+(z-2.52)*.0679;
@@ -339,7 +339,7 @@ const HAUS={
   // Treppenhaus: Schleppdach 34° ab Traufe +9,63
   const t=x=>9.63+DACHN*(x+1.015);platte(b,[[-1.06,t(-1.06),5.4],[-.02,t(-.02),5.4],[-.02,t(-.02),8.7],[-1.06,t(-1.06),8.7]],.3,D,D,U);platte(b,[[0,t(0),5.64],[1.63,t(1.63),5.64],[1.63,t(1.63),8.46],[0,t(0),8.46]],.3,D,M.fass,U);
   for(const[z,s]of[[5.6,1],[8.5,-1]])b.quad([-.0,t(0)-.05,z],[-.0,11.4,z],[1.63,11.4,z],[1.63,t(1.63)-.05,z],[0,0,s],M.fass);
-  // Brandwand zu Nr. 68
+  // Brandwand zum Nachbarhaus
   for(const[x0,x1]of[[0,5.25],[5.25,10.5]])platte(b,[[x0,y(x0)+.3,0],[x1,y(x1)+.3,0],[x1,y(x1)+.3,.32],[x0,y(x0)+.3,.32]],.75,D,D,D);
   stab(b,[5.25,11.85,.3],[5.25,11.85,14.03],.3,.07,D);
   // Traufkante weiß, Rinnen
@@ -368,7 +368,7 @@ const HAUS={
   // Fahrrad-Doppelparker in der Nische
   for(const x of[4.98,5.52,6.06,6.6])rad(b,x,4.45,0);for(const y of[1.25])for(const x of[4.98,5.52,6.06,6.6]){b.at(x,4.45,0,()=>rad(b,0,0,0),y)}for(const x of[4.78,6.84])for(const z of[3.6,5.35])b.box(x,1.1,z,.05,2.2,.05,M.metal);b.box(5.8,1.23,4.45,2.05,.04,1.85,M.metal);
   b.box(29.84,1.15,1.7,.05,2.28,2.25,M.stone);for(let i=0;i<9;i++)b.box(29.81,.18+i*.25,1.7,.02,.015,2.22,M.anth);
-  // Briefkästen, Hausnummer 70
+  // Briefkästen, Hausschild
   for(let i=0;i<7;i++)b.box(2.55+.0,1.0+i*.0,3.43,.0,.0,.0,M.metal);b.box(1.9,1.35,3.42,1.15,.75,.08,M.metal);for(let i=0;i<4;i++)for(let j=0;j<2;j++)b.box(1.48+i*.28,1.18+j*.34,3.375,.25,.3,.012,M.stone);
   b.at(-.02,8.35,270,()=>{const S=(x,y,w,h)=>b.box(x,y,.02,w,h,.04,M.corten);S(-.17,2.3,.26,.06);stab(b,[-.05,2.3,.02],[-.2,1.86,.02],.06,.04,M.corten);S(.16,2.3,.26,.06);S(.16,1.88,.26,.06);S(.05,2.09,.06,.46);S(.27,2.09,.06,.46)});
   return b},
@@ -387,7 +387,7 @@ function hof(){const b=Mesh();b.art([0,0,0,5]);
   st(11.98,14.42,8.7,13.75);st(14.46,16.95,8.7,13.75);st(16.95,19.42,8.7,13.75);st(19.62,22.1,8.7,13.75);
   for(const[x,X,z,Z]of[[23.0,28.0,2.8,5.3],[24.62,29.62,.3,2.78]]){fl2(b,x,X,z,Z,.012,M.gehweg);for(const[d,e]of[[z,z+.06],[Z-.06,Z]])fl2(b,x,X,d,e,.018,M.fassh)}
   auto(b,15.7,11.2,180,M.lack);auto(b,20.86,11.15,0,M.greige);auto(b,25.5,4.05,90,M.pillow);
-  // Mülltonnen an der Grenze zu Nr. 68, Holzverkleidung
+  // Mülltonnen an der Grenze zum Nachbarhaus, Holzverkleidung
   for(let i=0;i<6;i++)b.rb(14.75+i*.66,.55,.4,.56,1.05,.55,.05,[M.anth,M.anth,M.oliv,M.oliv,M.terra,M.anth][i],1);for(let i=0;i<6;i++)b.rb(14.75+i*.66,1.1,.42,.6,.07,.58,.03,M.metal,1);
   for(const z of[4.1,5.9])rad(b,10.82,z,0);rad(b,22.55,7.5,0);for(const z of[1.85,2.35,2.85])rad(b,37.2,z,90);
   // Grün am Hofhaus
@@ -410,8 +410,8 @@ function umgebung(){UMBAU.length=0;const b=Mesh();b.art([0,0,0,5]);const N=M.nac
     for(const s of[-1,1]){const e=(s<0?(w?x:z):(w?X:Z)),o=e+s*.3,P=w?[[o,t-.2,z-.05],[m,f,z-.05],[m,f,Z+.05],[o,t-.2,Z+.05]]:[[x-.05,t-.2,o],[x-.05,f,m],[X+.05,f,m],[X+.05,t-.2,o]];platte(b,P,.2,DA,m1,m1)}
     for(const q of w?[z,Z]:[x,X]){const s=q===(w?z:x)?-1:1,n=w?[0,0,s]:[s,0,0];w?b.tri([x,t,q],[X,t,q],[m,f-.1,q],n,n,n,m1):b.tri([q,t,z],[q,t,Z],[q,f-.1,m],n,n,n,m1)}}
     if(fen&&t>3)for(let j=0;j<Math.max(1,Math.floor(t/2.7));j++)for(const seite of[0,1]){const l=seite?X-x:Z-z,c=Math.max(1,Math.floor(l/2.6));for(let i=0;i<c;i++){const u=(seite?x:z)+l*(i+.5)/c,y=1.55+j*2.8;if(y+.7>t)continue;for(const s of[-1,1]){const p=seite?(s<0?z:Z):(s<0?x:X),B=(d,w,h,mm)=>seite?b.box(u,y,p+s*d,w,h,.05,mm):b.box(p+s*d,y,u,.05,h,w,mm);B(.0,1.3,1.6,M.fassh);B(.012,1.08,1.38,M.screen)}}}};
-  haus(-.35,9.63,-12.6,-.12,8.28,11.83,'z',M.ocker);b.set(0,0);b.box(4.6,9.9,-6.4,7.2,2.3,11.2,M.stone);b.box(4.6,11.1,-6.4,7.4,.1,11.4,DA);for(const z of[-10.2,-6.4,-2.6])b.box(.98,9.9,z,.06,1.2,1.6,M.screen); // Nr. 68
-  haus(-.1,10.1,17.7,26.5,8.04,11.87,'z',M.creme);haus(12.9,18.8,21.3,26.4,3.4,3.4);haus(18.5,29.6,13.95,21.2,6.52,7.4,'x');haus(18.9,36.1,21.2,26.3,5.2,7.6,'x'); // Nr. 72
+  haus(-.35,9.63,-12.6,-.12,8.28,11.83,'z',M.ocker);b.set(0,0);b.box(4.6,9.9,-6.4,7.2,2.3,11.2,M.stone);b.box(4.6,11.1,-6.4,7.4,.1,11.4,DA);for(const z of[-10.2,-6.4,-2.6])b.box(.98,9.9,z,.06,1.2,1.6,M.screen); // Nachbarhaus links
+  haus(-.1,10.1,17.7,26.5,8.04,11.87,'z',M.creme);haus(12.9,18.8,21.3,26.4,3.4,3.4);haus(18.5,29.6,13.95,21.2,6.52,7.4,'x');haus(18.9,36.1,21.2,26.3,5.2,7.6,'x'); // Nachbarhaus rechts
   haus(40.4,50.4,13.95,26.1,5.89,10.16);haus(34.4,43.4,26.3,38.7,5.2,8.8);haus(33.6,46.1,-3.7,-.14,2.9,2.9);
   haus(-1.0,10.5,-34.0,-12.75,7.4,11.2);haus(20,25.3,-22.7,-12.6,3.4,3.4);haus(25.5,30.0,-34,-12.5,4.6,4.6);haus(30,33.5,-34,-20,4.6,4.6);haus(10.6,20,-17,-12.6,2.9,2.9);haus(51.8,63.1,13.8,26,5.4,9.0);haus(51.8,63.6,26.4,38.4,5.2,8.8);haus(64.9,70.6,7.6,13.5,2.8,2.8);haus(50.8,56.5,-12,-7.8,2.8,2.8);haus(26.2,49.6,38.7,44.3,3.4,3.4);
   // weitere Bestandsbauten nach Luftbild, Höhen vereinfacht

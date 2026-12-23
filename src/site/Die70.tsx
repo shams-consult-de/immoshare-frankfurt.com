@@ -1,19 +1,19 @@
 import { useEffect } from "react";
-import koerper from "./dieburger.html?raw";
+import koerper from "./die-70.html?raw";
 
 // Reihenfolge ist wichtig: Geometrie, Modell, Darstellung, Seite, Formular.
-const SKRIPTE = ["geo.js", "modell.js", "viewer.js", "seite.js", "bewerbung.js"].map((s) => `/dieburger-v1/${s}`).concat("/dieburger-v1/film2.js").concat("/teilen/teilen1.js");
+const SKRIPTE = ["geo.js", "modell.js", "viewer.js", "seite.js", "bewerbung.js"].map((s) => `/die-70-v1/${s}`).concat("/die-70-v1/film2.js").concat("/teilen/teilen1.js");
 
 declare global {
   interface Window {
-    __dieburgerGeladen?: boolean;
+    __die70Geladen?: boolean;
   }
 }
 
-export default function Dieburger() {
+export default function Die70() {
   useEffect(() => {
-    if (window.__dieburgerGeladen) return;
-    window.__dieburgerGeladen = true;
+    if (window.__die70Geladen) return;
+    window.__die70Geladen = true;
     for (const s of SKRIPTE) {
       const el = document.createElement("script");
       el.src = s;
