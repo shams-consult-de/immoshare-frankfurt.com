@@ -167,6 +167,8 @@ function wisch(k){const B=[1e9,1e9,-1e9,-1e9];for(const q of[...GEO[k].base,...G
 function dieleZeit(w,cx,cz,r){return FILM.boden0+FILM.boden*((cx-w[0])*w[2]+(cz-w[1])*w[3])+.3*((r*.37)%1)}
 const HOEHE={WE01:.86,WE02:.86,WE03:4.18,WE04:4.18,WE05:7,WE06:0,WE07:2.79},WANDH={WE01:3.1,WE02:3.1,WE03:2.6,WE04:2.6,WE05:4.65,WE06:2.57,WE07:4.1};
 const AUSSEN=k=>k==='WE07'?1.2:-.02;
+// Laubengang und Podeste laut Grundriss: durchgehender Belag vor allen Eingängen [x0,z0,x1,z1,Höhe]
+const GANG={WE01:[10.12,4.95,12.46,12.585,-.024],WE02:[10.12,4.95,12.46,6.505,-.024],WE03:[10.12,4.95,12.46,12.585,-.024],WE04:[10.12,4.95,12.46,6.505,-.024],WE05:[10.12,5.37,12.46,12.585,-.024],WE07:[16.28,6.72,18.95,7.8,-.03]};
 const innenP=(P,R)=>{let c=false;for(const r of R)for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[i],b=r[j];if((a[1]>P[1])!==(b[1]>P[1])&&P[0]<(b[0]-a[0])*(P[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
 const UMR={};for(const f of['EG','OG','DG'])UMR[f]=Object.keys(GEO).filter(k=>GEO[k].f===f).map(k=>GEO[k].base.map(b=>b.r));
 const aussen=(f,x,z)=>{if(f==='EG'&&x>5.6&&x<10.05&&z>3.9&&z<6.6)return false;if(f==='EG'&&x>23.4&&x<26.8+.0588*(z-.8)&&z>6.9&&z<12.75)return false;for(const B of UMR[f])for(const r of B)if(innenP([x,z],r))return false;return true};
@@ -188,6 +190,7 @@ function baue(k){if(HAUS[k])return HAUS[k]();AKT=k;const b=Mesh(),g=GEO[k],p=PLA
   for(const q of g.dach){flach(q,H,M.slab);q.r.forEach((r,i)=>mantel(r,0,H,wf,sinn(r)*(i?-1:1)))}
   w.rooms.forEach((r,i)=>{b.set(i,r[3]);for(const q of g.floors)if(q.id===r[0]){flach(q,.004,r[3]===4?M.tile:M.oak);if(k!=='WE05'&&k!=='WE07'){b.art([0,0,0,6]);flach(q,H-.1,M.decke,-1);b.art([0,0,0,0])}}
     if(r[3]===6)b.frei(()=>{for(const q of g.out)if(q.id===r[0]){flach(q,A,k==='WE06'?M.pave:M.deck);if(k!=='WE06'&&k!=='WE07')q.r.forEach(z=>mantel(z,A-.24,A,M.metal,sinn(z)));if(k!=='WE06')flach(q,A-.24,M.metal,-1)}})});
+  if(GANG[k])b.frei(()=>{const[x,z,X,Z,y]=GANG[k],r=[[x,z],[X,z],[X,Z],[x,Z]],q={p:r,t:[[0,1,2],[0,2,3]],r:[r]};b.set(255,0);flach(q,y,M.deck);flach(q,y-.21,M.metal,-1);mantel(r,y-.21,y,M.metal,sinn(r))});
   const bi=w.rooms.findIndex(r=>r[3]===4),D=w.dusche;b.set(bi,0);const th=Math.min(H-.1,k==='WE05'?2.4:2.5);
   for(const[x,z,X,Z,nx,nz]of g.tiles){const l=Math.hypot(X-x,Z-z),n=Math.max(1,Math.round(l/.3));for(let i=0;i<n;i++){const t=(i+.5)/n,px=x+(X-x)*t,pz=z+(Z-z)*t,a=px>D[0]-.12&&px<D[1]+.05&&pz>D[2]-.2&&pz<D[3]+.12;b.teil(4.0+.9*((px*.7+pz*.3)%1),2);b.at(px+nx*.008,pz+nz*.008,Math.atan2(-(Z-z),X-x)*180/Math.PI,()=>b.box(0,th/2,0,l/n+.001,th,.016,a?M.anth:M.marble))}}
   b.teil(0,0);b.set(255,0);
@@ -291,8 +294,8 @@ const HAUS={
  M2(){const b=Mesh();b.art([0,0,0,5]);const y=7.02;efeu(b,12.3,y,12.35,.95,41);strasse(b,[['WE05',[2,0,1,1,0]]]);sonnenschirm(b,11.98,y,11.35);mensch(b,12.0,y,8.35,90,'lehnt',M.pa,M.pb,1.72);mensch(b,11.35,y,8.0,75,'tasse',M.pb,M.pd,1.80);kasten(b,12.3,y,9.9,1.4);schale(b,[12.47,7.02+.98,9.55],[12.47,7.02+.98,10.75],1,0,101,0.66,[M.viola,M.white,M.viola]);schale(b,[12.47,7.02+.98,11.35],[12.47,7.02+.98,12.4],1,0,103,0.66*.85,[M.rosa,M.white,M.viola]);schale(b,[10.75,7.02+.98,12.62],[11.95,7.02+.98,12.62],0,1,105,0.66*.9,[M.viola,M.white,M.viola]);return b}
 };
 function podest(y){const b=Mesh();b.art([0,0,0,5]);const D=M.metal,T=M.deck;const z0=y===7?7.3:y<1?4.95:4.95,z1=y===7?8.3:y<1?7.72:6.45;
-  if(y===7){b.box(11.28,y-.01,7.8,2.26,.05,1.02,T)}else if(y<1){b.box(11.28,y-.01,(z0+7.72)/2,2.26,.05,2.8,T);b.box(11.85,y-.01,8.42,1.12,.05,1.44,T)}else{b.box(11.28,y-.01,(4.98+6.5)/2,2.26,.05,1.56,T);b.box(11.85,y-.01,7.8,1.14,.05,2.7,T)}
-  for(const z of y===7?[5.4,7.3,9.1,12.5]:[5.05,6.6,9.12,12.5]){b.box(11.28,y-.14,z,2.3,.2,.1,D)}for(const x of[10.22,12.4])b.box(x,y-.14,y===7?8.95:8.8,.08,.22,y===7?7.2:7.55,D);
+  // Belag liegt bei den Wohnungen (GANG), hier nur die Stahlträger
+  for(const z of y===7?[5.4,7.3,9.1,12.5]:[5.05,6.6,9.12,12.5]){b.box(11.28,y-.16,z,2.3,.2,.1,D)}for(const x of[10.22,12.4])b.box(x,y-.16,y===7?8.95:8.8,.08,.22,y===7?7.2:7.55,D);
   b.at(12.42,9.12,0,()=>{});if(y<7)for(const z of y<1?[7.8]:[]) ;
   const o=y<1?-.86:y===7?-2.82:-3.32;for(const z of[5.2,9.13,12.5])b.box(12.36,y-.03+o/2,z,.12,-o-.0,.12,D);
   if(y===7)for(const[z,t]of[[5.2,1.5],[9.13,2.05],[12.5,1.75]])efeu(b,12.36,4.22,z,t,z*7|0);if(y>1&&y<7)for(const[z,t]of[[5.2,2.2],[9.13,1.35],[12.5,2.35]])efeu(b,12.36,.9,z,t,z*11|0);if(y<1)efeu(b,12.5,0,12.62,.85,37);return b}
@@ -332,7 +335,7 @@ function umgebung(){const b=Mesh();b.art([0,0,0,5]);const fl=(x,X,z,Z,y,m)=>b.qu
 function rad(b,x,z,d){b.at(x,z,d,()=>{for(const t of[-.52,.52])for(let i=0;i<20;i++){const a=i/20*6.283,c=(i+1)/20*6.283;stab(b,[0,.34+.33*Math.sin(a),t+.33*Math.cos(a)],[0,.34+.33*Math.sin(c),t+.33*Math.cos(c)],.03,.03,M.screen)}for(const[p,q]of[[[0,.34,-.52],[0,.8,-.2]],[[0,.34,-.52],[0,.34,-.05]],[[0,.34,-.05],[0,.85,-.22]],[[0,.8,-.2],[0,.82,.35]],[[0,.34,-.05],[0,.78,.36]],[[0,.34,.52],[0,.98,.3]]])stab(b,p,q,.035,.035,M.oliv);b.box(0,.9,-.24,.13,.05,.26,M.metal);b.box(0,1,.3,.5,.03,.03,M.metal)})}
 function vorhang(b,k){b.art([12.5,0,0,1]);for(const[x,X,z,Z,brh,s]of PLAN[k].win){if(s==='N'||k==='WE07'&&s==='W')continue;const ns=s==='S',l=ns?X-x:Z-z,t=ns?Z-z:X-x;if(k==='WE07'&&x>24)continue;b.at((x+X)/2,(z+Z)/2,DREH(k,s),()=>{b.teil(12.4,1);const zz=-t/2-.09,y0=brh?brh-.05:.03;for(const e of[-1,1])for(let i=0;i<8;i++){const w=.05,u=e*(l/2+.12-i*w),v=u-e*w,d=.03*(i%2?1:-1);b.quad([u,y0,zz+d],[v,y0,zz-d],[v,2.32,zz-d],[u,2.32,zz+d],[-d*2*e/w*.5,0,-.8].map(q=>q/Math.hypot(d/w,.8)),M.linen)}b.box(0,2.34,zz,l+.4,.03,.03,M.metal)})}b.art([0,0,0,0])}
 /* Lage der Bauteile: Geschoss, Seite */
-const TEILE={UM:[0,0],EA:[0,0],P0:[0,2],L0:[0,2],P1:[1,2],L1:[1,2],P2:[2,2],M0:[0,0],M1:[1,0],M2:[2,0],D4:[2,3],D5:[3,0],WE01:[0,0],WE02:[0,3],WE03:[1,0],WE04:[1,3],WE05:[2,0],WE06:[0,1],D6:[1,1],T7:[1,1],WE07:[1,1],D7:[2,1]};
+const TEILE={UM:[0,0],EA:[0,0],P0:[0,0],L0:[0,0],P1:[1,0],L1:[1,0],P2:[2,0],M0:[0,0],M1:[1,0],M2:[2,0],D4:[2,0],D5:[3,0],WE01:[0,0],WE02:[0,0],WE03:[1,0],WE04:[1,0],WE05:[2,0],WE06:[0,1],D6:[1,1],T7:[1,1],WE07:[1,1],D7:[2,1]};
 /* Standpunkte für die Innenansicht: freie Stelle im Raum mit weitem Blick */
 function standpunkt(k,i,netz){const c=standpunkt.c||(standpunkt.c={}),id=k+i;if(c[id])return c[id];const r=WE[k].rooms[i],out=r[3]===6,Q=(out?GEO[k].out:GEO[k].floors).filter(q=>q.id===r[0]).map(q=>q.p),drin=(x,z)=>Q.some(p=>{let a=false;for(let i=0,j=p.length-1;i<p.length;j=i++)if((p[i][1]>z)!==(p[j][1]>z)&&x<(p[j][0]-p[i][0])*(z-p[i][1])/(p[j][1]-p[i][1])+p[i][0])a=!a;return a}),P=Q.flat(),X=P.map(p=>p[0]),Z=P.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),z0=Math.min(...Z),z1=Math.max(...Z),H=[];
   const V=netz.V,S=netz.S;for(let o=0;o<V.length;o+=S){const y=V[o+1];if(y>1.05&&y<2.1&&V[o]>x0-.1&&V[o]<x1+.1&&V[o+2]>z0-.1&&V[o+2]<z1+.1&&drin(V[o],V[o+2]))H.push([V[o],V[o+2]])}

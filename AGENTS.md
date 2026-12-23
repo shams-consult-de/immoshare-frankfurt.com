@@ -29,7 +29,7 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Site content is delivered as finished files: static HTML fragments and two small wrappers in src/site, with assets, styles, fonts and scripts under public/haus-v1. Copy them byte-for-byte; never reformat, rewrite or translate them (both are in .prettierignore).
-- Routes in src/routes are thin wrappers that inject those fragments; __root.tsx has no layout, no Tailwind stylesheet and no web fonts, only /haus-v1/stil.css.
+- Site content is delivered as finished files: static HTML fragments and two small wrappers in src/site, with assets, styles, fonts and scripts under public/haus-v3. Copy them byte-for-byte; never reformat, rewrite or translate them (both are in .prettierignore).
+- Routes in src/routes are thin wrappers that inject those fragments; __root.tsx has no layout, no Tailwind stylesheet and no web fonts, only /haus-v3/stil.css.
 - /kontakt, /contact and /home are redirects only and are never prerendered; prerendered routes are listed in vite.config.ts.
 - No phone number and no booking@ address anywhere in the repo, and no database, HubSpot, Google Maps, Google Fonts or analytics; the only VITE_* values are the site URL and name.

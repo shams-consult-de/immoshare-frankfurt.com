@@ -6,5 +6,5 @@ pnpm-lock.yaml
 package-lock.json
 bun.lock
 routeTree.gen.ts
-public/haus-v1
+public/haus-v3
 src/site/*.html

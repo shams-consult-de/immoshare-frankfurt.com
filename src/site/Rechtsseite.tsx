@@ -2,7 +2,7 @@ export default function Rechtsseite({ titel, html }: { titel: string; html: stri
   return (
     <main style={{ maxWidth: 820, margin: "0 auto", padding: "28px 20px 72px" }}>
       <a href="/" aria-label="ImmoShare, zur Startseite">
-        <img src="/haus-v1/bilder/immoshare.svg" alt="ImmoShare, Ein Haus für alle" style={{ height: 56, background: "#fff", padding: 6, borderRadius: 8 }} />
+        <img src="/haus-v3/bilder/immoshare.svg" alt="ImmoShare, Ein Haus für alle" style={{ height: 56, background: "#fff", padding: 6, borderRadius: 8 }} />
       </a>
       <h1 style={{ fontSize: 32, margin: "36px 0 20px" }}>{titel}</h1>
       <div className="recht" style={{ padding: 0, overflow: "visible" }} dangerouslySetInnerHTML={{ __html: html }} />

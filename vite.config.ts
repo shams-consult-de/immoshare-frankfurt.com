@@ -17,7 +17,7 @@ export default defineConfig({
     prerender: {
       enabled: true,
       filter: (page: { path: string }) =>
-        !page.path.startsWith("/haus-v1/") && !page.path.startsWith("/haus-v2/"),
+        !page.path.startsWith("/haus-v"),
       routes: ["/", "/taunusstrasse-2", "/imprint", "/datenschutz", "/hinweise"],
     },
   },

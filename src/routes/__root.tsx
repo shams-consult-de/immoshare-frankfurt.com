@@ -94,8 +94,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "stylesheet", href: "/haus-v1/stil.css" },
-      { rel: "icon", href: "/haus-v1/bilder/zeichen.svg", type: "image/svg+xml" },
+      { rel: "stylesheet", href: "/haus-v3/stil.css" },
+      { rel: "icon", href: "/haus-v3/bilder/zeichen.svg", type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,

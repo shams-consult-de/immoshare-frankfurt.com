@@ -1,7 +1,7 @@
 /* Kleine Bedienungsanleitung als Film: öffnet sich unten rechts, speichert nichts. */
 (()=>{
 if(window.__film)return;window.__film=1;
-const O='/haus-v2/',haus=!!document.getElementById('sicht'),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const O='/haus-v3/',haus=!!document.getElementById('sicht'),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const el=(t,c,h='')=>{const e=document.createElement(t);if(c)e.className=c;e.innerHTML=h;return e};
 const HAND='<svg viewBox="0 0 22 26" aria-hidden="true"><path fill="#fff" stroke="#16180f" stroke-width="1.5" stroke-linejoin="round" d="M8.5 1.2a2 2 0 0 1 2 2v7.3l6.6 1.5a2.6 2.6 0 0 1 2 3.1l-1.2 6a3.5 3.5 0 0 1-3.4 2.8h-4a4 4 0 0 1-3-1.4L2 16.600a1.700 1.700 0 0 1 2.500-2.300l2 1.700V3.200a2 2 0 0 1 2-2Z"/></svg>';
 const IK=['<path d="M4 12a8 8 0 0 1 14-5.300L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.300L4 15M4 20v-5h5"/>','<path d="M12 3l9 4.500-9 4.500-9-4.500ZM3 12.500l9 4.500 9-4.500M3 17l9 4.500 9-4.500"/>','<path d="M9 11V5.500a1.500 1.500 0 0 1 3 0V11l5 1.200a2 2 0 0 1 1.500 2.300L17.600 19a2.500 2.500 0 0 1-2.500 2h-3a3 3 0 0 1-2.300-1L5.500 15.500a1.300 1.300 0 0 1 2-1.700L9 15ZM5.500 6a5 5 0 0 1 10 0"/>','<path d="M2 12s3.500-6.500 10-6.500S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>','<path d="M6 3h12v18H6ZM9 8h6M9 12h6M9 16h3"/>'];
