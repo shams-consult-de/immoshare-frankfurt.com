@@ -1,4 +1,4 @@
-const C='immoshare-app-8',L=['/app/dieburger','/app/dieburger/app.css','/app/dieburger/app.js?v=2','/app/dieburger/icon-192.png','/haus-v4/stil.css','/dieburger-v1/stil70.css?v=4','/dieburger-v1/geo.js','/dieburger-v1/modell.js?v=3','/dieburger-v1/viewer.js','/dieburger-v1/seite.js','/dieburger-v1/bewerbung.js?v=2','/dieburger-v1/umgebung.jpg'];
+const C='immoshare-app-9',L=['/app/dieburger','/app/dieburger/app.css','/app/dieburger/app.js?v=2','/app/dieburger/icon-192.png','/haus-v4/stil.css','/dieburger-v1/stil70.css?v=5','/dieburger-v1/geo.js','/dieburger-v1/modell.js?v=3','/dieburger-v1/viewer.js','/dieburger-v1/seite.js','/dieburger-v1/bewerbung.js?v=2','/dieburger-v1/umgebung.jpg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(L)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C&&n.startsWith('immoshare-app-')).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
