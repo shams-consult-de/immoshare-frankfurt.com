@@ -1,5 +1,5 @@
 /* Dieburger Straße – 3D-Haus. Geometrie: GEO/PLAN aus dem Bauantrag (Meter), Möbel: Einrichtungsvorschlag. */
-const MAT={wall:0,oak:1,wood:2,tile:3,marble:4,anth:5,white:6,metal:7,glass:8,boucle:9,leather:10,cognac:11,rug:12,linen:13,sand:14,leaf:15,deck:16,pave:17,slab:18,ceramic:19,screen:20,pot:21,grass:22,pillow:23,stone:24,fass:25,fassh:26,ziegel:27,pv:28,asphalt:29,pflaster:30,gehweg:31,nachbar:32,greige:33,salbei:34,travertin:35,rille:36,oliv:37,terra:38,licht:39,rasen:40,lack:41,decke:42,spiegel:43,fuge:44,pa:45,pb:46,pc:47,pd:48,haut:49,schirm:50,viola:51,rosa:52,silber:53,corten:54,pvb:55,blech:56,wasser:57,wiese:58,luft:59,dachl:60,wolke:61,scheibe:62,ocker:63,creme:64,band:65,haar:66};
+const MAT={wall:0,oak:1,wood:2,tile:3,marble:4,anth:5,white:6,metal:7,glass:8,boucle:9,leather:10,cognac:11,rug:12,linen:13,sand:14,leaf:15,deck:16,pave:17,slab:18,ceramic:19,screen:20,pot:21,grass:22,pillow:23,stone:24,fass:25,fassh:26,ziegel:27,pv:28,asphalt:29,pflaster:30,gehweg:31,nachbar:32,greige:33,salbei:34,travertin:35,rille:36,oliv:37,terra:38,licht:39,rasen:40,lack:41,decke:42,spiegel:43,fuge:44,pa:45,pb:46,pc:47,pd:48,haut:49,schirm:50,viola:51,rosa:52,silber:53,corten:54,pvb:55,blech:56,wasser:57,wiese:58,luft:59,dachl:60,wolke:61,scheibe:62,ocker:63,creme:64,band:65,haar:66,putzn:67,glasn:68,dachn:69,zieg:65};
 function Mesh(){ // Dreiecksnetz mit Transformationsstapel
   const V=[],G=[]; let T=[0,0,1,0,0], room=255, fn=0, kind=0, Z=[0,0,0,0]; // Z: Startzeit, Drehpunkt x/z, Art (1 Möbel, 2 Wandfliese, 3 Diele)
   // kind 0 Bau, 1 Möbel
@@ -403,13 +403,29 @@ function hof(){const b=Mesh();b.art([0,0,0,5]);
   for(const[x,z]of[[-.45,13.4],[11.0,13.75]])b.at(x,z,0,()=>F.kuebel(b,1.2));return b}
 /* Umgebung: Lage aus dem Freiflächenplan (Kataster), Höhen aus Anlage 1 (LoD2 Geoportal Hessen, Vermessung). Ohne nachgewiesene Höhe: vereinfachte Annahme */
 const UMBAU=[];
+/* Nachbarhaus der Umgebung: vereinfachte, frei gestaltete Fassade. Lage und Höhe wie bisher, Farben und Fenster sind Annahmen. */
+function nachbarhaus(b,x,X,z,Z,t,f,ax,o={}){const w=ax!=='x',m=w?(x+X)/2:(z+Z)/2,W=o.w||M.putzn,D=M.dachn,R=zufall(Math.round(Math.abs(x*37+z*53))+11),sp=f>t+.05;
+  b.box((x+X)/2,t/2-.05,(z+Z)/2,X-x,t+.1,Z-z,W);b.box((x+X)/2,.17,(z+Z)/2,X-x+.06,.42,Z-z+.06,M.stone);
+  if(!sp){b.box((x+X)/2,t+.06,(z+Z)/2,X-x-.3,.1,Z-z-.3,D);for(const[p,q,l,d]of[[(x+X)/2,z,X-x+.12,.22],[(x+X)/2,Z,X-x+.12,.22],[x,(z+Z)/2,.22,Z-z+.12],[X,(z+Z)/2,.22,Z-z+.12]])b.box(p,t+.1,q,l,.26,d,M.silber)}
+  else{for(const s of[-1,1]){const e=s<0?(w?x:z):(w?X:Z),v=.4,k=(f-t)/Math.abs(m-e),u=e+s*v,y=t-v*k,P=w?[[u,y,z-.22],[m,f,z-.22],[m,f,Z+.22],[u,y,Z+.22]]:[[x-.22,y,u],[x-.22,f,m],[X+.22,f,m],[X+.22,y,u]];platte(b,P,.2,D,M.stone,M.white);
+      w?b.tube('z',u+s*.05,y-.08,(z+Z)/2,.075,Z-z+.44,M.silber,8):b.tube('x',(x+X)/2,y-.08,u+s*.05,.075,X-x+.44,M.silber,8);
+      const fx=w?e+s*.07:x+.12,fz=w?z+.12:e+s*.07;b.box(fx,(t-.1)/2,fz,.08,t-.1,.08,M.silber);
+      const len=w?Z-z:X-x;if(o.dach!==0&&f-t>2)for(let i=0,c=Math.floor(len/4.2);i<c;i++){if(R()<.35)continue;const g=(w?z:x)+len*(i+.5)/c,a=.36,h=.62,A=e+(m-e)*a,B=e+(m-e)*h,ya=t+(f-t)*a+.06,yb=t+(f-t)*h+.06,r=.42,Q=w?[[A,ya,g-r],[B,yb,g-r],[B,yb,g+r],[A,ya,g+r]]:[[g-r,ya,A],[g-r,yb,B],[g+r,yb,B],[g+r,ya,A]];platte(b,Q,.08,M.glasn,M.metal,M.metal)}}
+    for(const q of w?[z,Z]:[x,X]){const s=q===(w?z:x)?-1:1,n=w?[0,0,s]:[s,0,0];w?b.tri([x,t,q],[X,t,q],[m,f-.1,q],n,n,n,W):b.tri([q,t,z],[q,t,Z],[q,f-.1,m],n,n,n,W)}
+    const kl=(w?z:x)+(w?Z-z:X-x)*(.25+.5*R()),kx=w?m+.5:kl,kz=w?kl:m+.5;b.box(kx,f+.15,kz,.62,1.5,.62,o.ks||M.zieg);b.box(kx,f+.94,kz,.74,.1,.74,M.stone)}
+  if(o.fen===0||t<=2.6)return;
+  const nah=o.nah||[],fenster=(se,s,u,y,fw,fh,lad)=>{const p=se?(s<0?z:Z):(s<0?x:X),B=(d,du,dy,bw,bh,bt,mm)=>se?b.box(u+du,y+dy,p+s*d,bw,bh,bt,mm):b.box(p+s*d,y+dy,u+du,bt,bh,bw,mm);
+      B(.012,0,0,fw+.2,fh+.2,.05,M.fassh);B(.03,0,0,fw,fh,.05,M.white);const c=fw>.95?2:1,gw=(fw-.08*(c+1))/c;for(let i=0;i<c;i++)B(.045,-fw/2+.08+gw/2+i*(gw+.08),0,gw,fh-.16,.03,M.glasn);B(.09,0,-fh/2-.08,fw+.24,.06,.22,M.stone);
+      if(lad==='r')B(.052,0,fh/2-.17-fh*.12,fw-.06,.3+fh*.24,.04,M.pillow);else if(lad==='l')for(const k of[-1,1])B(.05,k*(fw/2+.29),0,.44,fh+.06,.05,o.lm||M.oliv)};
+  const lad=o.lad||(R()<.35?'l':'r');for(const se of[0,1]){const l=se?X-x:Z-z,giebel=sp&&(w?se:!se),c=Math.max(1,Math.floor(l/(lad==='l'?3.0:2.7)));for(const s of[-1,1]){const nm=se?(s<0?'N':'S'):(s<0?'W':'O');if((o.zu||'').includes(nm))continue;
+      for(let j=0,E=Math.max(1,Math.floor((t+.2)/2.75));j<E;j++)for(let i=0;i<c;i++){const u=(se?x:z)+l*(i+.5)/c,y=1.62+j*2.75;if(y+.72>t)continue;if(!j&&o.tuer===nm&&i===(c>>1)){const p=se?(s<0?z:Z):(s<0?x:X),T=(d,dy,bw,bh,bt,mm)=>se?b.box(u,dy,p+s*d,bw,bh,bt,mm):b.box(p+s*d,dy,u,bt,bh,bw,mm);T(.02,1.2,1.25,2.35,.06,M.fassh);T(.045,1.15,1.05,2.2,.06,M.wood);T(.07,1.6,.5,.9,.04,M.glasn);T(.35,.1,1.5,.2,.7,M.stone);T(.4,2.62,1.7,.08,.9,M.metal);continue}fenster(se,s,u,y,R()<.2?.8:1.12,1.4,lad==='l'?'l':R()<.45?'r':0)}
+      if(giebel&&f-t>2.2)for(const k of f-t>3.2&&l>7?[-1.15,1.15]:[0])fenster(se,s,m+k,t+.85,.85,1.15,0)}}}
+/* Straßenbaum mit dichterer, unregelmäßiger Krone */
+function strauch(b,x,z,r,h){const R=zufall(Math.round(Math.abs(x*29+z*41))+5);for(let i=0;i<260*r;i++){const a=R()*6.283,u=R(),s=Math.sqrt(1-u*u)*r*(.8+.25*R());blatt(b,x+Math.cos(a)*s,.08+u*h,z+Math.sin(a)*s,.09+.06*R(),R)}}
 function umgebung(){UMBAU.length=0;const b=Mesh();b.art([0,0,0,5]);const N=M.nachbar,DA=M.dachl;
   const X0=-44,X1=84,Z0=-52,Z1=64,gr=(x,X,z,Z,y,m)=>fl2(b,x,X,z,Z,y,m);gr(X0,X1,Z0,-.02,-.05,M.luft);gr(X0,X1,14.0,Z1,-.05,M.luft);gr(X0,-1.45,-.02,14,-.05,M.luft);gr(53.4,X1,-.02,14,-.05,M.luft);gr(-1.45,53.4,-.02,14,-.06,M.gehweg);
-  const haus=(x,X,z,Z,t,f,ax='z',m1=N,fen=1)=>{const w=ax==='z',m=w?(x+X)/2:(z+Z)/2;UMBAU.push([x,X,z,Z,Math.max(t,f)]);b.set(UMBAU.length-1,0);b.box((x+X)/2,t/2-.05,(z+Z)/2,X-x,t+.1,Z-z,m1);if(f<=t+.05){b.box((x+X)/2,t+.06,(z+Z)/2,X-x+.1,.14,Z-z+.1,DA)}else{
-    for(const s of[-1,1]){const e=(s<0?(w?x:z):(w?X:Z)),o=e+s*.3,P=w?[[o,t-.2,z-.05],[m,f,z-.05],[m,f,Z+.05],[o,t-.2,Z+.05]]:[[x-.05,t-.2,o],[x-.05,f,m],[X+.05,f,m],[X+.05,t-.2,o]];platte(b,P,.2,DA,m1,m1)}
-    for(const q of w?[z,Z]:[x,X]){const s=q===(w?z:x)?-1:1,n=w?[0,0,s]:[s,0,0];w?b.tri([x,t,q],[X,t,q],[m,f-.1,q],n,n,n,m1):b.tri([q,t,z],[q,t,Z],[q,f-.1,m],n,n,n,m1)}}
-    if(fen&&t>3)for(let j=0;j<Math.max(1,Math.floor(t/2.7));j++)for(const seite of[0,1]){const l=seite?X-x:Z-z,c=Math.max(1,Math.floor(l/2.6));for(let i=0;i<c;i++){const u=(seite?x:z)+l*(i+.5)/c,y=1.55+j*2.8;if(y+.7>t)continue;for(const s of[-1,1]){const p=seite?(s<0?z:Z):(s<0?x:X),B=(d,w,h,mm)=>seite?b.box(u,y,p+s*d,w,h,.05,mm):b.box(p+s*d,y,u,.05,h,w,mm);B(.0,1.3,1.6,M.fassh);B(.012,1.08,1.38,M.screen)}}}};
-  haus(-.35,9.63,-12.6,-.12,8.28,11.83,'z',M.ocker);b.set(0,0);b.box(4.6,9.9,-6.4,7.2,2.3,11.2,M.stone);b.box(4.6,11.1,-6.4,7.4,.1,11.4,DA);for(const z of[-10.2,-6.4,-2.6])b.box(.98,9.9,z,.06,1.2,1.6,M.screen); // Nachbarhaus links
+  const NAH=new Set(),haus=(x,X,z,Z,t,f,ax='z',m1=N,fen=1)=>{UMBAU.push([x,X,z,Z,Math.max(t,f)]);b.set(UMBAU.length-1,0);nachbarhaus(b,x,X,z,Z,t,f,ax,{w:m1===N||m1===M.creme?M.putzn:m1,fen,tuer:x>-3&&x<2?'W':0,lad:m1===M.ocker?'r':0})};
+  haus(-.35,9.63,-12.6,-.12,8.28,11.83,'z',M.ocker);b.set(0,0);b.box(4.6,9.9,-6.4,7.2,2.3,11.2,M.stone);b.box(4.6,11.1,-6.4,7.4,.1,11.4,DA);for(const z of[-10.2,-6.4,-2.6]){b.box(.985,9.9,z,.05,1.3,1.7,M.white);b.box(.97,9.9,z,.06,1.14,1.5,M.glasn)}; // Nachbarhaus links
   haus(-.1,10.1,17.7,26.5,8.04,11.87,'z',M.creme);haus(12.9,18.8,21.3,26.4,3.4,3.4);haus(18.5,29.6,13.95,21.2,6.52,7.4,'x');haus(18.9,36.1,21.2,26.3,5.2,7.6,'x'); // Nachbarhaus rechts
   haus(40.4,50.4,13.95,26.1,5.89,10.16);haus(34.4,43.4,26.3,38.7,5.2,8.8);haus(33.6,46.1,-3.7,-.14,2.9,2.9);
   haus(-1.0,10.5,-34.0,-12.75,7.4,11.2);haus(20,25.3,-22.7,-12.6,3.4,3.4);haus(25.5,30.0,-34,-12.5,4.6,4.6);haus(30,33.5,-34,-20,4.6,4.6);haus(10.6,20,-17,-12.6,2.9,2.9);haus(51.8,63.1,13.8,26,5.4,9.0);haus(51.8,63.6,26.4,38.4,5.2,8.8);haus(64.9,70.6,7.6,13.5,2.8,2.8);haus(50.8,56.5,-12,-7.8,2.8,2.8);haus(26.2,49.6,38.7,44.3,3.4,3.4);
@@ -418,8 +434,13 @@ function umgebung(){UMBAU.length=0;const b=Mesh();b.art([0,0,0,5]);const N=M.nac
   haus(-23.6,-11.6,4.8,14.7,4.2,4.2,'z',M.creme);haus(-21.6,-10.8,18.2,36.4,6.4,9.8);haus(-34,-21.8,27,37,3.4,3.4);haus(-21,-9.6,42.4,52,6,9.4,'x',M.creme);haus(-36,-22.6,-30.6,-24.4,3.0,4.4,'x');haus(-27.6,-15.2,-50,-33.8,6.6,6.6);haus(45,59.5,-33,-18,6,9.8);haus(66.5,76,-33,-22.5,6,6);
   b.set(255,0);b.box(30.7,.9,13.98,-.01,1.8,.1,N);b.box(43.5,.8,-.08,15,1.6,.08,N);
   for(const[x,z,h,r]of[[-19,-19.2,5,2.0],[-23,-9.5,4.4,1.8],[-21,3.2,4,1.6],[-24.5,.5,4.2,1.7],[-36,-7,4.6,2],[-36,2.4,4.4,1.9],[-35,25.5,6,2.8],[-27,23.5,4.6,1.9],[45,-9,6.5,2.3],[41,-4.6,6,2.3],[48.5,-6.5,5.5,2.2],[66,1,6,2.8],[59,-10,4.5,1.7],[34.5,-9.6,4,1.4],[25.5,-4.5,3.6,1.4],[41.3,-17,3.4,1.6],[17,-22,4,1.6]])baum(b,x,z,h,r);
-  // leichte Wolken über dem Bestand, das Baugrundstück bleibt frei
-  b.quad([-62,17,-70],[102,17,-70],[102,17,84],[-62,17,84],[0,1,0],M.wolke);b.quad([-62,21,-70],[102,21,-70],[102,21,84],[-62,21,84],[0,1,0],M.wolke);return b}
+  b.set(255,0);
+  // Fahrbahn und Gehwege über dem Luftbild, Lage nach Luftbild
+  gr(-10.1,-3.1,Z0,Z1,-.04,M.asphalt);gr(-3.1,-1.45,Z0,Z1,-.02,M.gehweg);gr(-3.2,-3.05,Z0,Z1,-.01,M.stone);for(let z=Z0+2;z<Z1-3;z+=6)gr(-6.65,-6.53,z,z+3,-.03,M.fassh);
+  // geparkte Fahrzeuge und Grün, Anordnung frei gewählt
+  for(const[x,z,d,m]of[[-3.4,-15.5,0,M.silber],[-3.4,-22,0,M.anth],[-3.4,20.5,0,M.lack],[-3.4,31,180,M.pillow],[-8.4,-8,180,M.anth],[31,-15,0,M.greige]])auto(b,x,z,d,m);
+  for(const[x,z,r,h]of[[-19.5,-15,1.1,1.0],[-21,-6,1.2,1.1],[-22.5,.5,1.2,1.1],[13,-9.5,.9,1],[17,-7.4,.8,.9],[21,-9,1,1.1],[37,-8,1,1.2],[44,-14,1.1,1.2],[56,2,1.2,1.3],[58,6,1,1.1],[55.5,10.5,1.1,1.2]])strauch(b,x,z,r,h);
+  return b}
 /* Lage der Bauteile: [Geschoss, 1 = Hofhaus] */
 const TEILE={UM:[0,0],HO:[0,0],EA:[0,0],TH0:[0,0],HT:[0,1],WE01:[0,0],WE08:[0,1],WE09:[0,1],M0:[0,0],WE02:[1,0],WE03:[1,0],TH1:[1,0],G1:[1,0],M1:[1,0],WE08O:[1,1],WE09O:[1,1],DF:[1,1],WE04:[2,0],WE05:[2,0],TH2:[2,0],G2:[2,0],M2:[2,0],DH:[2,1],WE06:[3,0],WE07:[3,0],TH3:[3,0],G3:[3,0],M3:[3,0],DV:[4,0]};
 const EIGNER={WE08O:'WE08',WE09O:'WE09',DF:'WE08',DH:'WE09'};

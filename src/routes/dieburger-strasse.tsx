@@ -3,7 +3,7 @@ import Dieburger from "../site/Dieburger";
 
 const TITEL = "Dieburger Straße, Rödermark: Neun Wohnungen | ImmoShare";
 const TEXT =
-  "Neun neue Mietwohnungen in Rödermark, nahe der S-Bahn-Station Ober-Roden. Beide Häuser in 3D ansehen, Wohnungen von innen erleben und online bewerben. Fertigstellung geplant Winter 2027.";
+  "Neun neue Mietwohnungen in Rödermark, nahe der S-Bahn-Station Ober-Roden. Beide Häuser in 3D ansehen, Wohnungen von innen erleben und unverbindlich Interesse anmelden. Fertigstellung geplant 2028.";
 
 export const Route = createFileRoute("/dieburger-strasse")({
   head: () => ({
