@@ -37,6 +37,16 @@ vec4 scheibe(vec3 n,vec3 V,vec3 P,vec3 w){vec3 T=vec3(n.z,0.,-n.x);float u=dot(P
  vec3 r=reflect(-V,g);float co=max(dot(V,g),0.),F=.36+.64*pow(1.-co,3.);r=normalize(vec3(r.x,r.y+max(V.y,0.)*1.15+.10+.012*w.y,r.z));vec3 R=welt(r);R*=mix(vec3(1.),vec3(.50,.55,.60),smoothstep(.12,.72,r.y))*(.80+.34*fract(P.y/2.85));R=mix(R,vec3(.07,.085,.15)+.06*max(r.y,0.),nacht);
  vec3 s0=normalize(vec3(-.66,.88,.46));R+=vec3(1.,.95,.85)*pow(max(dot(r,s0),0.),420.)*1.5*(1.-nacht);
  float k=mix(.46,1.,nacht*.85);F*=mix(1.,.45,nacht);float a=1.-k*(1.-F);return vec4(clamp((R*F+vec3(.012,.02,.02))/max(a,.001),0.,1.),a);}
+/* Fensterglas: klares Glas, dunkler Raum dahinter, leichte Spiegelung von Himmel und Nachbarschaft */
+vec4 klarglas(vec3 n,vec3 V,vec3 P,vec3 w){vec3 T=normalize(vec3(n.z,0.,-n.x)+vec3(1e-5));float u=dot(P,T);vec2 z=vec2(floor(u/.92),floor(P.y/2.9));
+ vec3 g=normalize(n+T*((h1(z+3.)-.5)*.02+(ns(vec2(u*.8,P.y*.5)+z)-.5)*.012)+vec3(0.,(h1(z+8.)-.5)*.014,0.));
+ vec3 r=reflect(-V,g);float co=max(dot(V,g),0.),F=.25+.75*pow(1.-co,3.6);float h=r.y+max(V.y,0.)*1.0+.13,a=atan(r.x,r.z);
+ vec3 sk=mix(vec3(.80,.85,.89),vec3(.27,.38,.52),smoothstep(.0,.55,h));vec2 q=r.xz/max(h+.2,.15);sk=mix(sk,vec3(.97,.97,.96),smoothstep(.42,.80,fb(q*.8+3.))*.75*smoothstep(.02,.2,h));
+ float hz=.05+.07*fb(vec2(a*5.,2.));vec3 bo=mix(vec3(.17,.19,.16),vec3(.36,.35,.33),fb(vec2(a*9.,h*12.)));vec3 R=mix(bo,sk,smoothstep(hz-.05,hz+.06,h));
+ float gl=smoothstep(.0,.05,fract((u*.62+P.y)*.21+h1(z)*.13)-.55)*(1.-smoothstep(.13,.20,fract((u*.62+P.y)*.21+h1(z)*.13)-.55));R+=sk*gl*.45;
+ vec3 s0=normalize(vec3(-.66,.88,.46));R+=vec3(1.,.95,.85)*pow(max(dot(r,s0),0.),500.)*2.;
+ R*=1.25*mix(.45,1.45,smoothstep(.05,.95,fract(P.y/2.9)))*(.88+.24*h1(z+5.));vec3 tief=vec3(.050,.066,.076);R=mix(R,vec3(.07,.085,.15)+.05*max(r.y,0.),nacht);F*=mix(1.,.42,nacht);
+ float hv=fract(P.y/2.9),dz=h1(z+21.),k=mix(.30,mix(.90,.62,smoothstep(.25,.95,hv)),nacht);tief=mix(tief,vec3(.42,.25,.12),nacht);float al=1.-k*(1.-F);return vec4(clamp((R*F+tief*(1.-k)*(1.-F))/max(al,.001),0.,1.),al);}
 float fp=0.,glanz=0.;vec3 spg=vec3(0.);
 void main(){
  if(dk==9){int hi6=int(id.z+.5);if(hi6<96&&hid[hi6]>.5)discard;} int m=int(id.x+.5);if(dk>0&&dk<9&&int(id.x+.5)!=26&&w.y-off.y>dach(q.xz))discard;float zg=fract(52.9829*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584))));if(sicht<.99&&zg>sicht)discard;
@@ -76,7 +86,7 @@ void main(){
  else if(m==21)c=vec3(.87,.66,.25);
 
  else if(m==25||m==26){c=m==25?fas:fas*1.012;c*=.965+.05*fb(t*vec2(22.,22.))*fine+.02*fb(t*.8);if(P.y>1.8e5)c*=.9;}
- else if(m==27){vec2 g=vec2(P.z/.3,P.y/.235);float r=floor(g.y);g.x+=.5*mod(r,2.);vec2 f=fract(g);float wv=.5+.5*cos((f.x-.5)*6.283);c=vec3(.225,.23,.24)*(.82+.3*h1(floor(g))*.5+.28*wv);float k2=1.-smoothstep(.03,.2,wd);c*=mix(1.,.55+.45*smoothstep(.0,.16,f.y),k2);sp=.16;}
+ else if(m==27){vec2 g=vec2(P.z/.3,n.y>.93?-sign(n.x)*P.x/.34:P.y/.235);float r=floor(g.y);g.x+=.5*mod(r,2.);vec2 f=fract(g);float wv=.5+.5*cos((f.x-.5)*6.283);c=vec3(.225,.23,.24)*(.82+.3*h1(floor(g))*.5+.28*wv);float k2=1.-smoothstep(.03,.2,wd);c*=mix(1.,.55+.45*smoothstep(.0,.16,f.y),k2);sp=.16;}
  else if(m==28){c=vec3(.10,.145,.27)*(.9+.2*fb(P.xz*vec2(.8,1.1)))+vec3(.03,.045,.08)*max(0.,n.x);sp=.75;}
  else if(m==29)c=vec3(.40,.405,.41)*(.88+.16*fb(P.xz*3.)+.08*ns(P.xz*60.)*fine);
  else if(m==30||m==31){vec2 g=m==30?P.xz/vec2(.24,.16):P.xz/vec2(.5,.5);g.x+=.5*mod(floor(g.y),2.);vec2 f=abs(fract(g)-.5);c=(m==30?vec3(.70,.67,.62):vec3(.72,.715,.70))*(.9+.16*h1(floor(g)));c*=1.-.28*smoothstep(.44,.5,max(f.x,f.y))*(1.-smoothstep(.04,.25,wd));}
@@ -111,7 +121,7 @@ void main(){
  bool bod=m==1||m==3||m==16||m==17;if(bod&&id.y>.5)c=mix(c,FC(id.y)*(.88+.16*dot(c,vec3(.33))),fun*.82);else if(fun>0.&&!bod&&m!=0)c=mix(c,vec3(dot(c,vec3(.33)))*.35+.6,fun*.7);
  vec3 V=normalize(eye-w);if(dot(n,V)<0.&&(m==8||m==62))n=-n;
  if(m>=70&&m<=74){vec3 gn=dot(n,V)<0.?-n:n;vec3 rl=reflect(-V,gn);float fl=pow(1.-max(dot(V,gn),0.),4.);glanz=m==73?.34+.66*fl:m==74?.12+.5*fl:.17+.75*fl;spg=mix(welt(rl),vec3(.08,.09,.15),nacht);}
- if(m==62&&innen<.5&&KA==1){o=scheibe(n,V,P,w);return;}if(m==8||m==62){vec2 wl=vec2(ns(P.xy*2.3+P.z*2.3)-.5,ns(P.zy*2.1+P.x*2.+5.)-.5)*.045;vec3 g3=normalize(n+vec3(wl.x,wl.y,wl.x)*(innen>.5?0.:1.));vec3 rf=reflect(-V,g3);float fr=.05+.95*pow(1.-max(dot(V,g3),0.),4.);vec3 him=umwelt(rf,P.xz);vec3 g2=mix(him,vec3(.10,.12,.2)+vec3(.12,.1,.12)*max(rf.y,0.),nacht);float d2=KA==1?.52:.16;o=vec4(mix(vec3(.16,.20,.21),g2,KA==1?.55+.45*fr:.5+.5*fr),innen>.5?.10+.25*fr:clamp(d2+fr*.75,0.,.9)*(1.-.8*nacht));return;}
+ if(m==62&&innen<.5&&KA==1){o=klarglas(n,V,P,w);return;}if(m==8||m==62){vec2 wl=vec2(ns(P.xy*2.3+P.z*2.3)-.5,ns(P.zy*2.1+P.x*2.+5.)-.5)*.045;vec3 g3=normalize(n+vec3(wl.x,wl.y,wl.x)*(innen>.5?0.:1.));vec3 rf=reflect(-V,g3);float fr=.05+.95*pow(1.-max(dot(V,g3),0.),4.);vec3 him=umwelt(rf,P.xz);vec3 g2=mix(him,vec3(.10,.12,.2)+vec3(.12,.1,.12)*max(rf.y,0.),nacht);float d2=KA==1?.52:.16;o=vec4(mix(vec3(.16,.20,.21),g2,KA==1?.55+.45*fr:.5+.5*fr),innen>.5?.10+.25*fr:clamp(d2+fr*.75,0.,.9)*(1.-.8*nacht));return;}
  bool hohl=dot(normalize(cross(dFdx(w),dFdy(w))),V)*dot(n,V)<0.&&dot(n,V)<0.;
  if(dot(n,V)<0.&&(m==0||m==25)&&abs(n.y)<.5&&innen<.5){o=vec4(vec3(.36,.355,.34)*mix(1.,.4,nacht),1.);return;}if(dot(n,V)<0.)n=-n;if(m==25||m==26){vec3 k3=P*38.;float n0=ns(k3.xy+k3.z)+.6*ns(k3.yz*2.1+k3.x);n=normalize(n+.10*fine*vec3(dFdx(n0),dFdy(n0),dFdx(n0)-dFdy(n0)));}if(dk==9){float L9=dot(c,vec3(.3,.55,.15));c=mix(vec3(L9),c,m==15?.62:.74);if(m==59||m==69)c=c*1.06*(.95+.10*ns(P.xz*(m==69?14.:26.))*fine);c=mix(c,vec3(.66,.65,.63),.06);sp*=.25;}
  if(m==1||m==2||m==9||m==11||m==12||m==13||m==14||m==33||m==34||m==35||m==36||m==37||m==38){float g9=dot(c,vec3(.3,.59,.11));g9=m==34||m==33?.90:m==1?g9:m==2||m==36?.86+.12*(g9-.7):m==38?.47:m==37?.60:m==9?.865+.05*(ns(t*150.)-.5)*fine+.035*(ns(t*47.)-.5):m==12?.90+.06*(ns(t*vec2(70.,120.))-.5)*fine:g9;c=m==38?vec3(.50,.53,.565):m==37?vec3(.575,.588,.605)*(.96+.08*ns(t*90.)*fine):mix(vec3(g9),c,m==1?1.:m==2||m==36?.10:.03);}if(innen>.5&&(m==0||m==42||m==23||m==10||m==19||m==6))c=mix(vec3(dot(c,vec3(.3,.59,.11))*1.02),c,.12);vec3 s=vec3(0),b=w+n*.022;float ig=fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))));float an=ig*6.283;vec2 j=vec2(cos(an),sin(an));
