@@ -3,20 +3,20 @@ const $=i=>document.getElementById(i),ruhig=matchMedia('(prefers-reduced-motion:
 const KEYS=['WE01','WE02','WE03','WE04','WE05','WE06','WE07'],fz=(n,s=2)=>n.toLocaleString('de-DE',{minimumFractionDigits:s,maximumFractionDigits:s});
 const FN=['','Wohnen','Kochen','Schlafen','Bad','Flur','Freisitz','Arbeiten und Abstellen'],FC=['','#f0cf83','#ea9d72','#a5bedb','#8cc4c4','#d5d1c8','#b2cf93','#cba9d8'];
 $('reiter').innerHTML=`<button role="tab" data-k="HAUS"><b>Ganzes Haus</b><span>7 Wohnungen</span></button>`+KEYS.map(k=>`<button role="tab" data-k="${k}"><b>WE ${k.slice(2)}</b><span>${fz(WE[k].wf)} m²</span></button>`).join('');
-$('wg').innerHTML=KEYS.map(k=>`<div><a href="#grundrisse" data-k="${k}"><div class="b"><img loading="lazy" src="/haus-v4/bilder/${k}_3D.jpg" alt="3D-Grundriss ${WE[k].n}"></div><div class="z"><h3>${WE[k].n}</h3><b>${fz(WE[k].wf)} m²</b></div><small>${WE[k].zi} Zimmer · ${WE[k].lage}</small></a><button class="bw" data-bew="${k}">Interesse an ${WE[k].n}</button></div>`).join('');
+$('wg').innerHTML=KEYS.map(k=>`<div><a href="#grundrisse" data-k="${k}"><div class="b"><img loading="lazy" src="/haus-v4/bilder/${k}_Plan.webp" alt="Möblierter Grundriss ${WE[k].n}"></div><div class="z"><h3>${WE[k].n}</h3><b>${fz(WE[k].wf)} m²</b></div><small>${WE[k].zi} Zimmer · ${WE[k].lage}</small></a><button class="bw" data-bew="${k}">Interesse an ${WE[k].n}</button></div>`).join('');
 // Energie
 const E=[['dach','Neues Dach','U-Wert ≤ 0,21','Das Dach des Hauptgebäudes wird abgebrochen und als gedämmtes Dachgeschoss mit Gauben neu aufgebaut.'],['wand','Gedämmte Fassade','16 cm','Wärmedämmverbundsystem mit 18 cm Gesamtstärke, Wärmeleitstufe 035.'],['fen','Neue Fenster','U-Wert ≤ 1,3','Zweifachverglasung, viele Fenster bodentief mit französischem Balkon.'],['kel','Kellerdecke','8 cm','Dämmung unter der Decke, für wärmere Böden im Erdgeschoss.'],['wp','Luft-Wasser-Wärmepumpe','13 kW','Rechnerisch stammen rund 65 % der Energie zum Heizen aus Umweltwärme.'],['pv','Photovoltaik','8,7 kWp','Rund 48 m² Module auf dem Hauptgebäude mit 5 kWh Batteriespeicher. Weitere Module auf dem Nebengebäude sind vorgesehen.'],['hk','Neue Heizkörper','niedrige Temperatur','Größere Heizkörper für niedrige Vorlauftemperaturen, passend zur Wärmepumpe.']];
 $('eliste').innerHTML=E.map(e=>`<li><button data-e="${e[0]}" aria-pressed="false"><b>${e[1]}</b><em>${e[2]}</em><span>${e[3]}</span></button></li>`).join('');
 {const r=(x,y,w,h,f,c='',e='')=>`<rect class="${c}" x="${x}" y="${-y-h}" width="${w}" height="${h}" fill="${f}" ${e}/>`,p=(d,f,c='',e='')=>`<path class="${c}" d="${d}" fill="${f}" ${e}/>`;let s='';
- const an='#16180f',wand='#e2e0c4',oak='#c79a62';
+ const an='#16180f',wand='#fbfaf5',oak='#c79a62';
  s+=r(-1.6,-2.8,30.4,2.8,'#b9b79f')+r(-1.6,-.12,30.4,.12,'#8f8d78');
  s+=r(.35,-1.9,8.8,1.9,'#d6d4c3','t')+r(.35,-.0,8.8,.28,'#e3a64a','t kel');
  // Hof hinten
- s+=r(9.5,0,8.6,4.0,'#d0ceb3','t')+r(9.5,4.0,6.4,3.1,'#d9d7bc','t');
+ s+=r(9.5,0,8.6,4.0,'#dedcd3','t')+r(9.5,4.0,6.4,3.1,'#e8e6de','t');
  // Haupthaus
  s+=r(0,0,9.5,7.1,wand,'t')+r(-.18,.0,.18,7.1,'#e3a64a','t wand')+r(9.5,0,.18,7.1,'#e3a64a','t wand');
- for(let i=0;i<6;i++)for(const x of[0,8.75])s+=r(x+(x?.0:0),.95+i*1.02,i%2?.55:.75,.98,'#eceacf','t','stroke="#c6cab6" stroke-width=".03"');
- s+=r(0,3.95,9.5,.16,'#eceacf','t')+r(0,6.95,9.5,.16,'#eceacf','t');
+ for(let i=0;i<6;i++)for(const x of[0,8.75])s+=r(x+(x?.0:0),.95+i*1.02,i%2?.55:.75,.98,'#efede5','t','stroke="#c9c7be" stroke-width=".03"');
+ s+=r(0,3.95,9.5,.16,'#efede5','t')+r(0,6.95,9.5,.16,'#efede5','t');
  s+=p('M-.15 -7.1L4.75 -11.65L9.65 -7.1Z',wand,'t')+r(-.55,9.15,2.8,.22,an,'t dach')+r(7.25,9.15,2.8,.22,an,'t dach')+r(-.1,7.1,1.9,2.1,wand,'t')+r(7.7,7.1,1.9,2.1,wand,'t');
  s+=p('M-.5 -6.95L4.75 -11.9L10 -6.95L9.62 -6.95L4.75 -11.45L-.12 -6.95Z',an,'t dach')+p('M.15 -7.1L4.75 -11.35L9.35 -7.1L8.95 -7.1L4.75 -10.98L.55 -7.1Z','#e3a64a','t dach');
  const F=(x,y,w,h,g=1)=>r(x,y,w,h,an,'t fen')+r(x+.07,y+.07,w/2-.1,h-.14,'#bcd3da','t fen')+r(x+w/2+.03,y+.07,w/2-.1,h-.14,'#bcd3da','t fen')+(g?Array.from({length:9},(_,i)=>r(x+.04+i*(w-.1)/8,y,.035,.9,an,'t')).join('')+r(x-.03,y+.88,w+.06,.05,an,'t'):'');
@@ -117,7 +117,7 @@ function zeichne(t){lauf=0;const dt=letzte?Math.min(60,t-letzte):16;letzte=t;let
  if(dreh&&!ziel&&!tour&&!anim&&sichtbar){st.yaw+=dt*.00022;weiter=true}
  V.male();beschrifte();if(weiter){lauf=lauf||requestAnimationFrame(zeichne)}else if(!lauf)letzte=0}
 let sichtbar=false,start=false;
-async function beginne(){if(start)return;start=true;try{groesse();V=Betrachter(cv)}catch(e){V=null;console.error(e.message)}
+async function beginne(){if(start)return;start=true;try{groesse();V=Betrachter(cv);V.luftbild('/haus-v4/umgebung2.webp').then(()=>{try{V.neu();V.male()}catch(e){}})}catch(e){V=null;console.error(e.message)}
  if(!V){$('lade').textContent='3D wird von diesem Gerät nicht unterstützt. Die Bilder der Wohnungen finden Sie weiter unten.';return}
  for(let i=0;i<TEIL.length;i++){$('lade').textContent=`3D-Modell wird aufgebaut, ${Math.round(i/TEIL.length*100)} %`;await new Promise(r=>setTimeout(r,12));V.netz(TEIL[i])}
  bereit=true;const n=k;if(n==='HAUS')haus();else{k='HAUS';modus='haus';setBg();buehne();const[y,p]=grund();Object.assign(V.st,V.passe(y,p,rand()));wohnung(n)}si.classList.add('da')}
