@@ -270,8 +270,8 @@ const EXI={
  TH1(b){thlauf(b,0)},TH2(b){thlauf(b,1)},
  TH3(b){b.box(2.4,.5,7.02,.04,1.0,2.3,M.metal)},
  HT(b){b.box(27.4,.9,7.7,.6,1.8,.55,M.white);b.box(29.4,.6,7.3,.6,1.2,.6,M.white);},
- WE08(b){const h=3.17/18;b.set(5,0);b.teil(7,1);stufen(b,'WE08',0,8,0,h);stab(b,[27.03,h+.9,10.3],[27.03,8*h+.9,8.25],.04,.04,M.metal);for(let i=0;i<=16;i++)b.box(27.03,i*.5*h+.5+h/2,10.3-i*.128,.014,.88,.014,M.metal);b.teil(0,0)},
- WE09(b){const h=3.17/18;b.set(5,0);b.teil(7,1);stufen(b,'WE09',0,7,0,h);stab(b,[31.95,h+.9,6.53],[30.15,7*h+.9,6.53],.04,.04,M.metal);for(let i=0;i<=14;i++)b.box(31.95-i*.1286,i*.5*h+.5+h/2,6.53,.014,.88,.014,M.metal);b.teil(0,0)}
+ WE08(b){const h=3.17/18;b.set(5,0);b.teil(7,1);stufen(b,'WE08',0,8,0,h);stab(b,[27.03,h+.9,10.3],[27.03,8*h+.9,8.25],.04,.04,M.metal);for(let i=0;i<=16;i++)b.box(27.03,h+.45+i*.4371*h,10.3-i*.128,.014,.88,.014,M.metal);b.teil(0,0)},
+ WE09(b){const h=3.17/18;b.set(5,0);b.teil(7,1);stufen(b,'WE09',0,7,0,h);stab(b,[31.95,h+.9,6.53],[30.15,7*h+.9,6.53],.04,.04,M.metal);for(let i=0;i<=14;i++)b.box(31.95-i*.1286,h+.45+i*.4287*h,6.53,.014,.88,.014,M.metal);b.teil(0,0)}
 };
 function thlauf(b,o){const h=.175;lauf(b,3.1,7.68,-1,0,8,1.02,0,h,.236,M.stone,-1);const xe=o?.46:1.21;b.box((-.65+1.21)/2,1.4-.06,7.02,1.86,.12,2.32,M.stone);lauf(b,xe,6.37,1,0,8,1.02,1.4,h,.236,M.stone)}
 const h8=3.17/18;
