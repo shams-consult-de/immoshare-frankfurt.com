@@ -49,9 +49,11 @@ ErrorDocument 404 /404.html
   RewriteRule ^taunusstrasse-2/?$ https://immoshare-frankfurt.com/taunus-2 [R=301,L,NC]
 
   # Alte Namen der PDF-Dateien (Query-String bleibt erhalten)
-  RewriteRule ^dieburger-v1/Expose_Dieburger-Strasse-70\.pdf$ https://immoshare-frankfurt.com/dieburger-v1/Expose_Dieburger-Strasse.pdf [R=301,L,NC]
   RewriteRule ^dieburger-v1/Infoblatt_QNG_Dieburger-Strasse-70\.pdf$ https://immoshare-frankfurt.com/dieburger-v1/Infoblatt_QNG_Dieburger-Strasse.pdf [R=301,L,NC]
-  RewriteRule ^haus-v[34]/Expose_Taunusstrasse-2\.pdf$ https://immoshare-frankfurt.com/haus-v4/Expose_Taunus-2.pdf [R=301,L,NC]
+
+  # Exposés gibt es nur noch auf Anfrage: alle früheren PDF-Adressen führen zum Formular
+  RewriteRule ^dieburger-v[0-9]+/Expose_[^/]*\.pdf$ https://immoshare-frankfurt.com/dieburger-strasse?expose [R=301,L,NC]
+  RewriteRule ^haus-v[0-9]+/Expose_[^/]*\.pdf$ https://immoshare-frankfurt.com/taunus-2?expose [R=301,L,NC]
 
   # Strip .html from direct requests
   RewriteCond %{THE_REQUEST} ^[A-Z]+\s/+(?:index)\.html[\s?] [NC]
