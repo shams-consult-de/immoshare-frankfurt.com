@@ -22,7 +22,7 @@ document.body.append(k,pill);
 const q=s=>k.querySelector(s),hand=q('.fhand'),ring=q('.fring'),reg=q('.freg'),knopf=reg.children[1],ta=q('.fb>.fta'),fo=q('.ffo'),L={},bt=k.querySelectorAll('.fz button');
 for(const n in N)L[n]=q(`[data-s=${n}]`);
 let sanft=ruhig,geladen=0,n=0,t=0,vor=0,an=false,raf=0;
-const laden=()=>{if(geladen)return;geladen=1;for(const s in N){L[s].style.backgroundImage=`url(${O}film_${s}.webp)`;L[s].style.backgroundSize=N[s]*100+'% 100%'}};
+const laden=()=>{if(geladen)return;geladen=1;for(const s in N){L[s].style.backgroundImage=`url(${O}film_${s}.webp?v=2)`;L[s].style.backgroundSize=N[s]*100+'% 100%'}};
 const e=x=>(x=Math.min(1,Math.max(0,x)),x*x*(3-2*x)),stufe=(p,a,b)=>e((p-a)/(b-a));
 const bild=(s,p=0)=>{for(const m in L)L[m].classList.toggle('an',m===s);if(N[s]>1)L[s].style.backgroundPositionX=Math.round(p*(N[s]-1))/(N[s]-1)*100+'%'};
 const zeig=(x,y,tipp)=>{hand.style.left=x+'%';hand.style.top=y+'%';ring.style.left=x+'%';ring.style.top=y+'%';const r=tipp>0&&tipp<1;ring.style.opacity=r?1-tipp:0;ring.style.transform=`scale(${.4+1.3*Math.max(0,tipp)})`;hand.style.transform=r&&tipp<.35?'scale(.88)':''};
